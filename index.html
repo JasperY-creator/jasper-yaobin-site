@@ -922,7 +922,7 @@ body.music-active #view-music{display:block;min-height:100svh;background:var(--b
 body.music-active .topnav,
 body.music-active header.hero,
 body.music-active footer,
-body.music-active main > *:not(#view-music){display:none !important}
+body.music-active main > *:not(#view-music):not(#music-photo-dialog){display:none !important}
 .music-inner{max-width:1080px;margin:0 auto;padding:72px 24px 64px}
 .music-back{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;letter-spacing:.08em;color:var(--accent);text-decoration:none;margin:0 0 34px}
 .music-back svg{width:15px;height:15px}
@@ -965,52 +965,64 @@ body.music-active main > *:not(#view-music){display:none !important}
   .music-list{gap:20px 18px}
 }
 
-/* Compact photographs with shared scale and controlled, staggered rhythm. */
+/* Compact fan albums: photographs gather into two overlapping, readable clusters. */
 #view-music .music-inner{max-width:1080px;padding:48px 28px 58px}
 #view-music .music-head{max-width:670px;margin-bottom:26px}
-#view-music .music-scene{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px 16px;align-items:start;margin:34px 0 48px}
-#view-music .music-text{min-width:0;position:relative;z-index:2}
+#view-music .music-scene{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(0,1.6fr);gap:24px;align-items:center;margin:30px 0 42px}
+#view-music .music-scene-festival{grid-template-columns:minmax(0,1.6fr) minmax(210px,.8fr)}
+#view-music .music-text{min-width:0;position:relative;z-index:2;max-width:330px}
 #view-music .music-sub{font-size:24px;line-height:1.5;text-wrap:balance}
 #view-music .music-text p,#view-music .music-daily p{font-size:16px;line-height:1.9;color:var(--ink-soft);text-wrap:pretty}
-#view-music .music-scene .music-photo{position:relative;min-width:0;width:100%;max-width:214px;margin:0;transform-origin:center;justify-self:center}
-#view-music .music-photo-open{display:block;box-shadow:0 9px 20px -14px rgba(25,26,28,.3)}
-#view-music .music-scene .music-photo-open img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:0}
-#view-music .music-photo figcaption{font-size:13px;line-height:1.6;margin:8px 0 0;text-wrap:pretty}
-#view-music .music-photo:focus-within{z-index:5}
-#view-music .music-copy-opening{grid-column:1/13;grid-row:1;max-width:590px;padding:0;margin-bottom:6px}
-#view-music .music-concert-1{grid-column:1/4;grid-row:2;transform:rotate(-4deg)}
-#view-music .music-concert-2{grid-column:4/7;grid-row:2;margin-top:42px;transform:rotate(3deg)}
-#view-music .music-concert-3{grid-column:7/10;grid-row:2;margin-top:12px;transform:rotate(-3deg)}
-#view-music .music-concert-4{grid-column:10/13;grid-row:2;margin-top:52px;transform:rotate(4deg)}
-#view-music .music-copy-festival{grid-column:1/8;grid-row:1;align-self:center;padding:0}
-#view-music .music-photo--me{grid-column:9/12;grid-row:1;transform:rotate(3deg)}
-#view-music .music-festival-1{grid-column:1/4;grid-row:2;transform:rotate(-3deg)}
-#view-music .music-festival-2{grid-column:4/7;grid-row:2;margin-top:40px;transform:rotate(4deg)}
-#view-music .music-festival-3{grid-column:7/10;grid-row:2;margin-top:10px;transform:rotate(-4deg)}
-#view-music .music-festival-4{grid-column:10/13;grid-row:2;margin-top:48px;transform:rotate(3deg)}
+#view-music .music-copy-festival{grid-column:2;grid-row:1;padding-bottom:26px}
+#view-music .music-scene-festival .music-fan-album{grid-column:1;grid-row:1}
+#view-music .music-fan-album{min-width:0;width:100%}
+#view-music .music-fan{position:relative;isolation:isolate;height:350px;width:100%;max-width:630px;margin:0 auto;touch-action:pan-y}
+#view-music .music-fan .music-photo{position:absolute;left:var(--fan-left);top:var(--fan-top);width:35%;max-width:214px;min-width:0;margin:0;z-index:var(--fan-layer);transform:translateX(-50%) rotate(var(--fan-angle));transform-origin:50% 85%;transition:transform .2s ease,filter .2s ease}
+#view-music .music-fan--festival .music-photo{width:32%;max-width:196px}
+#view-music .music-photo-open{display:block;box-shadow:0 10px 21px -8px rgba(25,26,28,.26);outline-offset:5px}
+#view-music .music-fan .music-photo-open img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:2px}
+#view-music .music-fan figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+#view-music .music-fan .music-photo:focus-within{z-index:15;transform:translate(-50%,-10px) rotate(0deg)}
+#view-music .music-fan--concert .music-concert-1{--fan-left:21%;--fan-top:48px;--fan-angle:-15deg;--fan-layer:1}
+#view-music .music-fan--concert .music-concert-2{--fan-left:40%;--fan-top:24px;--fan-angle:-5deg;--fan-layer:2}
+#view-music .music-fan--concert .music-concert-3{--fan-left:60%;--fan-top:26px;--fan-angle:6deg;--fan-layer:3}
+#view-music .music-fan--concert .music-concert-4{--fan-left:79%;--fan-top:52px;--fan-angle:15deg;--fan-layer:4}
+#view-music .music-fan--festival .music-festival-1{--fan-left:19%;--fan-top:54px;--fan-angle:-16deg;--fan-layer:1}
+#view-music .music-fan--festival .music-festival-2{--fan-left:35%;--fan-top:30px;--fan-angle:-8deg;--fan-layer:2}
+#view-music .music-fan--festival .music-photo--me{--fan-left:50%;--fan-top:18px;--fan-angle:0deg;--fan-layer:5}
+#view-music .music-fan--festival .music-festival-3{--fan-left:65%;--fan-top:29px;--fan-angle:8deg;--fan-layer:3}
+#view-music .music-fan--festival .music-festival-4{--fan-left:81%;--fan-top:54px;--fan-angle:16deg;--fan-layer:4}
+#view-music .music-fan-index{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0 auto;padding:0 6px;max-width:580px}
+#view-music .music-fan-index button{border:0;border-bottom:1px solid var(--line);background:none;padding:7px 0;min-height:38px;color:var(--ink-soft);font:inherit;font-size:13px;white-space:nowrap;cursor:zoom-in}
+#view-music .music-fan-index button:hover,#view-music .music-fan-index button:focus-visible{color:var(--accent);border-color:var(--accent)}
 #view-music .music-daily{max-width:860px;margin:20px 0 40px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 #view-music .music-daily-copy{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 #view-music .music-list-block{margin-top:34px;padding-top:0;border-top:0}
+@media(hover:hover) and (pointer:fine){#view-music .music-fan .music-photo:hover{z-index:16;transform:translate(-50%,-12px) rotate(0deg)}}
 @media(max-width:719px){
  #view-music .music-inner{padding:38px 22px 44px}
- #view-music .music-scene{grid-template-columns:repeat(12,minmax(0,1fr));gap:24px 10px;margin:28px 0 40px}
+ #view-music .music-scene,#view-music .music-scene-festival{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:28px 0 34px}
+ #view-music .music-text{max-width:100%}
+ #view-music .music-copy-festival{padding:0}
  #view-music .music-sub{font-size:22px}
  #view-music .music-text p,#view-music .music-daily p{font-size:15px;line-height:1.9}
- #view-music .music-scene .music-photo{max-width:166px}
- #view-music .music-copy-opening{grid-column:1/13;grid-row:1}
- #view-music .music-concert-1{grid-column:1/7;grid-row:2}
- #view-music .music-concert-2{grid-column:7/13;grid-row:2;margin-top:38px}
- #view-music .music-concert-3{grid-column:1/7;grid-row:3;margin-top:0}
- #view-music .music-concert-4{grid-column:7/13;grid-row:3;margin-top:36px}
- #view-music .music-copy-festival{grid-column:1/13;grid-row:1}
- #view-music .music-photo--me{grid-column:1/7;grid-row:2;transform:rotate(-3deg)}
- #view-music .music-festival-1{grid-column:7/13;grid-row:2;margin-top:36px;transform:rotate(3deg)}
- #view-music .music-festival-2{grid-column:1/7;grid-row:3;margin-top:0}
- #view-music .music-festival-3{grid-column:7/13;grid-row:3;margin-top:34px}
- #view-music .music-festival-4{grid-column:4/10;grid-row:4;margin-top:0}
+ #view-music .music-fan{height:268px;max-width:420px}
+ #view-music .music-fan .music-photo{width:38%;max-width:154px}
+ #view-music .music-fan--festival .music-photo{width:35%;max-width:142px}
+ #view-music .music-fan--concert .music-concert-1{--fan-left:23%;--fan-top:48px;--fan-angle:-13deg}
+ #view-music .music-fan--concert .music-concert-2{--fan-left:41%;--fan-top:28px}
+ #view-music .music-fan--concert .music-concert-3{--fan-left:59%;--fan-top:30px}
+ #view-music .music-fan--concert .music-concert-4{--fan-left:77%;--fan-top:50px;--fan-angle:13deg}
+ #view-music .music-fan--festival .music-festival-1{--fan-left:21%;--fan-angle:-14deg}
+ #view-music .music-fan--festival .music-festival-2{--fan-left:36%}
+ #view-music .music-fan--festival .music-festival-3{--fan-left:64%}
+ #view-music .music-fan--festival .music-festival-4{--fan-left:79%;--fan-angle:14deg}
+ #view-music .music-fan-index{gap:3px 14px;margin-top:0}
  #view-music .music-daily{margin:14px 0 34px;padding:24px 0}
  #view-music .music-daily-copy{grid-template-columns:1fr;gap:14px}
 }
+@media(max-width:370px){#view-music .music-fan{height:230px}}
+@media(prefers-reduced-motion:reduce){#view-music .music-fan .music-photo{transition:none}}
 </style>
 </head>
 <body>
@@ -1340,7 +1352,7 @@ body.music-active main > *:not(#view-music){display:none !important}
 <div class="music-scene music-scene-concert"><div class="music-text music-copy-opening">
 <h3 class="music-sub">去现场听</h3>
 <p>碰上喜欢的歌手会想去现场，听乐队和人声挤在同一个空间里，和耳机里是两种心情。</p>
-</div><figure class="music-photo music-concert-1">
+</div><div class="music-fan-album"><div class="music-fan music-fan--concert" role="group" aria-label="演唱会照片扇形相册"><figure class="music-photo music-concert-1">
 <button aria-label="放大查看邓紫棋演唱会照片" class="music-photo-open" type="button">
 <img alt="邓紫棋演唱会：紫色场馆内，手持手机显示演唱会海报" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VKNxbngRUoOM4GxLbfjccPwvnDg"/>
 </button>
@@ -1360,12 +1372,12 @@ body.music-active main > *:not(#view-music){display:none !important}
 <img alt="黄绮珊演唱会：观众席前排的荧光棒与远处舞台" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HkRUboJgco5rpqxzPpQcgL3snLd"/>
 </button>
 <figcaption>黄绮珊演唱会</figcaption>
-</figure></div>
+</figure></div><div class="music-fan-index" aria-label="选择照片查看原图"><button type="button" data-fan-photo="0" aria-label="放大查看邓紫棋照片"><span>邓紫棋</span></button><button type="button" data-fan-photo="1" aria-label="放大查看Jessie J照片"><span>Jessie J</span></button><button type="button" data-fan-photo="2" aria-label="放大查看单依纯照片"><span>单依纯</span></button><button type="button" data-fan-photo="3" aria-label="放大查看黄绮珊照片"><span>黄绮珊</span></button></div></div></div>
 
 <div class="music-scene music-scene-festival"><div class="music-text music-copy-festival">
 <h3 class="music-sub">音乐节的白天与夜里</h3>
 <p>也去音乐节凑热闹。舞台、人群和露天的风凑在一起，歌听到一半，情绪就跟着起来了。</p>
-</div><figure class="music-photo music-photo--me">
+</div><div class="music-fan-album"><div class="music-fan music-fan--festival" role="group" aria-label="音乐节照片扇形相册"><figure class="music-photo music-photo--me">
 <button aria-label="放大查看音乐节本人留影" class="music-photo-open" type="button">
 <img alt="音乐节草坪上的本人留影" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RY8nbGxgBokpK4xNcm0cnk5fn1g"/>
 </button>
@@ -1390,7 +1402,7 @@ body.music-active main > *:not(#view-music){display:none !important}
 <img alt="音乐节现场：夜场大屏上的歌手与舞台灯光" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L6StbyhWvoiz2exA8lhc7Prqnhg"/>
 </button>
 <figcaption>音乐节现场</figcaption>
-</figure></div>
+</figure></div><div class="music-fan-index" aria-label="选择照片查看原图"><button type="button" data-fan-photo="0" aria-label="放大查看我也在现场照片"><span>我也在现场</span></button><button type="button" data-fan-photo="1" aria-label="放大查看日场 · 01照片"><span>日场 · 01</span></button><button type="button" data-fan-photo="2" aria-label="放大查看日场 · 02照片"><span>日场 · 02</span></button><button type="button" data-fan-photo="3" aria-label="放大查看夜场 · 01照片"><span>夜场 · 01</span></button><button type="button" data-fan-photo="4" aria-label="放大查看夜场 · 02照片"><span>夜场 · 02</span></button></div></div></div>
 
 <section class="music-daily" aria-labelledby="music-daily-title"><h3 id="music-daily-title" class="music-sub">不在现场的时候</h3><div class="music-daily-copy"><p>和伙伴们去 KTV 唱歌，也是我喜欢的放松方式。熟悉的副歌一起接上来，一天的累就散了大半。</p><p>也一直很喜欢粤语歌，觉得粤语本身就很好听。刚学会几句简单用语和数数，盼着有广东的朋友多教教我。</p></div></section>
 <div class="music-list-block">
@@ -2531,6 +2543,22 @@ d.addEventListener('close',function(){if(previous)previous.focus()});
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();
   });
   d.addEventListener('close',function(){if(previous)previous.focus({preventScroll:true});});
+})();
+</script>
+<script id="music-fan-behavior">
+(function(){
+ var albums=document.querySelectorAll('#view-music .music-fan-album');
+ Array.prototype.forEach.call(albums,function(album){
+  var photos=album.querySelectorAll('.music-photo');
+  var links=album.querySelectorAll('[data-fan-photo]');
+  Array.prototype.forEach.call(links,function(link){
+   var figure=photos[parseInt(link.getAttribute('data-fan-photo'),10)];
+   if(!figure)return;
+   link.addEventListener('click',function(){figure.querySelector('.music-photo-open').click();});
+   link.addEventListener('focus',function(){figure.style.zIndex='14';});
+   link.addEventListener('blur',function(){figure.style.zIndex='';});
+  });
+ });
 })();
 </script>
 </body>
