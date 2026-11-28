@@ -2468,7 +2468,7 @@ d.addEventListener('close',function(){if(previous)previous.focus()});
     document.body.classList.toggle('music-active',on);
     view.hidden=!on;
     if(on){
-      document.body.style.overflow='hidden';
+      document.body.style.overflow='';
       window.scrollTo(0,0);
     }else if(!document.querySelector('dialog[open]')){
       document.body.style.overflow='';
