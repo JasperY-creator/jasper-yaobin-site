@@ -964,6 +964,53 @@ body.music-active main > *:not(#view-music){display:none !important}
   .music-photo--me{max-width:300px;margin-left:0}
   .music-list{gap:20px 18px}
 }
+
+/* Music memories: an open, arranged collage, not an equal-sized photo grid. */
+#view-music .music-inner{max-width:1120px;padding:52px 26px 64px}
+#view-music .music-head{max-width:670px;margin-bottom:22px}
+#view-music .music-scene{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 0;margin:36px 0 72px;align-items:start}
+#view-music .music-text{min-width:0;position:relative;z-index:3}
+#view-music .music-sub{font-size:26px;line-height:1.5;text-wrap:balance}
+#view-music .music-text p{font-size:16px;line-height:1.9;text-wrap:pretty}
+#view-music .music-photo{position:relative;min-width:0;width:100%;margin:0;transform-origin:50% 55%}
+#view-music .music-photo-open{position:relative;display:block;box-shadow:0 14px 28px -19px rgba(25,26,28,.36)}
+#view-music .music-photo-open img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0}
+#view-music .music-photo figcaption{font-size:14px;line-height:1.6;margin:10px 2px 0;text-wrap:pretty}
+#view-music .music-photo:focus-within{z-index:8}
+#view-music .music-copy-opening{grid-column:1/6;grid-row:1;padding-top:50px}
+#view-music .music-concert-1{grid-column:8/12;grid-row:1;transform:rotate(4deg)}
+#view-music .music-concert-2{grid-column:2/6;grid-row:2;margin-top:-55px;transform:rotate(-5deg)}
+#view-music .music-copy-response{grid-column:8/13;grid-row:2;align-self:center;padding:0 16px 0 0}
+#view-music .music-concert-3{grid-column:1/7;grid-row:3;width:85%;transform:rotate(-7deg);z-index:1}
+#view-music .music-concert-4{grid-column:6/12;grid-row:3;width:82%;margin-top:95px;transform:rotate(7deg);z-index:2}
+#view-music .music-scene-festival{margin-top:65px}
+#view-music .music-copy-festival{grid-column:1/6;grid-row:1;align-self:center;padding-right:18px}
+#view-music .music-photo--me{grid-column:8/13;grid-row:1;max-width:none;width:90%;transform:rotate(5deg)}
+#view-music .music-festival-1{grid-column:1/6;grid-row:2;margin-top:-38px;transform:rotate(-4deg)}
+#view-music .music-festival-2{grid-column:8/12;grid-row:2;margin-top:65px;transform:rotate(6deg)}
+#view-music .music-festival-3{grid-column:2/8;grid-row:3;width:80%;transform:rotate(-6deg);z-index:1}
+#view-music .music-festival-4{grid-column:7/13;grid-row:3;width:85%;margin-top:95px;transform:rotate(6deg);z-index:2}
+#view-music .music-list-block{margin-top:38px}
+@media(max-width:719px){
+ #view-music .music-inner{padding:40px 20px 48px}
+ #view-music .music-head{margin-bottom:30px}
+ #view-music .music-scene{gap:30px 0;margin:28px 0 54px}
+ #view-music .music-sub{font-size:23px}
+ #view-music .music-text p{font-size:15px;line-height:1.95}
+ #view-music .music-copy-opening{grid-column:1/13;grid-row:1;padding:0}
+ #view-music .music-concert-1{grid-column:1/8;grid-row:2;width:93%;transform:rotate(-5deg)}
+ #view-music .music-concert-2{grid-column:7/13;grid-row:2;width:97%;margin-top:125px;transform:rotate(5deg)}
+ #view-music .music-copy-response{grid-column:1/13;grid-row:3;padding:8px 6px 0 0}
+ #view-music .music-concert-3{grid-column:1/8;grid-row:4;width:93%;transform:rotate(-6deg)}
+ #view-music .music-concert-4{grid-column:7/13;grid-row:4;width:97%;margin-top:115px;transform:rotate(6deg)}
+ #view-music .music-copy-festival{grid-column:1/13;grid-row:1;padding:0}
+ #view-music .music-photo--me{grid-column:4/12;grid-row:2;width:100%;transform:rotate(4deg)}
+ #view-music .music-festival-1{grid-column:1/8;grid-row:3;width:93%;margin-top:0;transform:rotate(-4deg)}
+ #view-music .music-festival-2{grid-column:7/13;grid-row:3;width:97%;margin-top:115px;transform:rotate(5deg)}
+ #view-music .music-festival-3{grid-column:1/8;grid-row:4;width:93%;transform:rotate(-6deg)}
+ #view-music .music-festival-4{grid-column:7/13;grid-row:4;width:97%;margin-top:115px;transform:rotate(6deg)}
+ #view-music .music-photo figcaption{font-size:13px;margin-top:8px}
+}
 </style>
 </head>
 <body>
@@ -986,14 +1033,12 @@ body.music-active main > *:not(#view-music){display:none !important}
     <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WaKubiqUboxzBmxiuYmcymd1nQc" alt="">
   </div>
   <div class="hero-inner">
-    <div class="mast-rule anim a-rule" aria-hidden="true"></div>
     <p class="hero-kicker anim a-kicker">PERSONAL WEBSITE · 2026</p>
     <p class="hero-hi anim a-hi"><i></i>你好，我是</p>
     <h1 class="hero-name anim a-name">
       <span class="hl1 latin">JASPER</span>
       <span class="hl2">姚斌</span>
     </h1>
-    <div class="mast-rule anim a-rule" style="margin-top:30px" aria-hidden="true"></div>
     <p class="hero-role anim a-sub"><em>硕士进行中<span class="sep">·</span></em><span class="nb">活动策展人<span class="sep">·</span></span><span class="nb">英语老师 &amp; 译员</span></p>
     <p class="hero-sub anim a-sub"><span class="tag t1">ENFJ</span><span class="tag t3">高精力人群</span><span class="tag t2">好奇星人</span></p>
     <p class="hero-note anim a-note">线还没画完，<span class="ac">我还在路上</span>。</p>
@@ -1281,151 +1326,127 @@ body.music-active main > *:not(#view-music){display:none !important}
 <!-- ===== 视图：兴趣 · 生活小岛 ===== -->
 <section id="interests" class="sec"><h2 class="puzzle-sr-only">我的兴趣拼图</h2><div class="puzzle-stage"><img id="hobby-puzzle-image" class="puzzle-image" src="https://jaspery-creator.github.io/jasper-yaobin-site/assets/hobby-puzzle-podcast.png" width="2364" height="1773" alt="我的兴趣拼图：音乐、电影、运动、下厨、旅行、阅读与播客、美食与探店，七块明亮拼图及未完成空位"><svg class="puzzle-hotspots" viewBox="0 0 1000 750" preserveAspectRatio="none" role="group" aria-label="点开拼图中的爱好"><g class="puzzle-piece" role="button" tabindex="0" data-hobby="music" aria-label="点开音乐子页" aria-controls="view-music"><polygon points="332,355 455,296 570,350 637,430 538,485 342,454"/></g><g class="puzzle-piece" role="button" tabindex="0" data-hobby="film" aria-label="点开电影" aria-haspopup="dialog" aria-controls="hobby-dialog"><polygon points="180,244 366,159 463,230 395,316 254,366"/></g><g class="puzzle-piece" role="button" tabindex="0" data-hobby="food" aria-label="点开美食&探店" aria-haspopup="dialog" aria-controls="hobby-dialog"><polygon points="455,195 675,211 724,269 615,359 460,303"/></g><g class="puzzle-piece" role="button" tabindex="0" data-hobby="sport" aria-label="点开运动" aria-haspopup="dialog" aria-controls="hobby-dialog"><polygon points="89,388 257,337 331,424 254,492 115,526"/></g><g class="puzzle-piece" role="button" tabindex="0" data-hobby="cook" aria-label="点开下厨" aria-haspopup="dialog" aria-controls="hobby-dialog"><polygon points="257,493 363,453 535,497 499,609 347,650 253,589"/></g><g class="puzzle-piece" role="button" tabindex="0" data-hobby="travel" aria-label="点开旅行" aria-haspopup="dialog" aria-controls="hobby-dialog"><polygon points="532,481 640,425 737,481 690,602 522,644 492,603"/></g><g class="puzzle-piece" role="button" tabindex="0" data-hobby="reading" aria-label="点开阅读与播客" aria-haspopup="dialog" aria-controls="hobby-dialog"><polygon points="635,360 854,333 891,414 801,500 694,539 635,457"/></g></svg><span id="puzzle-hand-guide" class="puzzle-hand-guide" aria-hidden="true"><svg viewBox="0 0 24 32" fill="none" stroke="#7E786B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16V4a2.2 2.2 0 0 1 4.4 0v10-3a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v8c0 5-3 8-7 8h-2c-3 0-5-2-6-5l-4-6a2 2 0 0 1 3-2l3.6 4" fill="#F3F0E9"/></svg><span class="puzzle-hand-caption">点开看看</span></span></div><div class="puzzle-mobile-links" aria-label="七个兴趣快捷入口"><button type="button" data-hobby="music" style="--piece-color:#ACCFD7" aria-controls="view-music"><span class="puzzle-emoji" aria-hidden="true">🎵</span><span>音乐</span><span class="puzzle-plus" aria-hidden="true">＋</span></button><button type="button" data-hobby="film" style="--piece-color:#ABD2E1" aria-haspopup="dialog" aria-controls="hobby-dialog"><span class="puzzle-emoji" aria-hidden="true">🎬</span><span>电影</span><span class="puzzle-plus" aria-hidden="true">＋</span></button><button type="button" data-hobby="food" style="--piece-color:#F4DBA0" aria-haspopup="dialog" aria-controls="hobby-dialog"><span class="puzzle-emoji" aria-hidden="true">🍜</span><span>美食&amp;探店</span><span class="puzzle-plus" aria-hidden="true">＋</span></button><button type="button" data-hobby="sport" style="--piece-color:#C3D7AC" aria-haspopup="dialog" aria-controls="hobby-dialog"><span class="puzzle-emoji" aria-hidden="true">🏃</span><span>运动</span><span class="puzzle-plus" aria-hidden="true">＋</span></button><button type="button" data-hobby="cook" style="--piece-color:#EAC0B5" aria-haspopup="dialog" aria-controls="hobby-dialog"><span class="puzzle-emoji" aria-hidden="true">🍳</span><span>下厨</span><span class="puzzle-plus" aria-hidden="true">＋</span></button><button type="button" data-hobby="travel" style="--piece-color:#EFC398" aria-haspopup="dialog" aria-controls="hobby-dialog"><span class="puzzle-emoji" aria-hidden="true">✈️</span><span>旅行</span><span class="puzzle-plus" aria-hidden="true">＋</span></button><button type="button" data-hobby="reading" style="--piece-color:#D2C4DF" aria-haspopup="dialog" aria-controls="hobby-dialog"><span class="puzzle-emoji" aria-hidden="true">📖</span><span>阅读与播客</span><span class="puzzle-plus" aria-hidden="true">＋</span></button></div></section>
 <!-- ===== 视图：兴趣 · 音乐子页（#music） ===== -->
-<section id="view-music" class="music-view" hidden>
-  <div class="music-inner">
-    <a class="music-back" href="#interests" data-music-back>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+<section class="music-view" hidden="" id="view-music">
+<div class="music-inner">
+<a class="music-back" data-music-back="" href="#interests">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><line x1="19" x2="5" y1="12" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
       返回兴趣
     </a>
+<header class="music-head">
+<p class="kicker">MUSIC</p>
+<h2 class="sec-title">音乐是治愈的解药</h2>
+<p class="music-lede">工作和日子里攒下的情绪，很多时候是音乐先接住的。戴上耳机把自己安顿下来，是我留给自己最常用的放松方式。</p>
+</header>
+<div class="music-scene music-scene-concert"><div class="music-text music-copy-opening">
+<h3 class="music-sub">去现场听</h3>
+<p>一直很喜欢粤语歌，觉得粤语本身就很好听；几句简单的用语和数数刚学会，也盼着能有广东的朋友多教教我。</p>
+<p>碰上喜欢的歌手会想去现场，听乐队和人声挤在同一个空间里，和耳机里是两种心情。</p>
+</div><figure class="music-photo music-concert-1">
+<button aria-label="放大查看邓紫棋演唱会照片" class="music-photo-open" type="button">
+<img alt="邓紫棋演唱会：紫色场馆内，手持手机显示演唱会海报" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VKNxbngRUoOM4GxLbfjccPwvnDg"/>
+</button>
+<figcaption>邓紫棋演唱会</figcaption>
+</figure><figure class="music-photo music-concert-2">
+<button aria-label="放大查看Jessie J演唱会照片" class="music-photo-open" type="button">
+<img alt="Jessie J演唱会：红幕舞台上歌手手持麦克风" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O87ObWM1BoRaGLxzy5lcdGD7ny2"/>
+</button>
+<figcaption>Jessie J演唱会</figcaption>
+</figure><figure class="music-photo music-concert-3">
+<button aria-label="放大查看单依纯演唱会照片" class="music-photo-open" type="button">
+<img alt="单依纯演唱会：暗场大屏与绿调舞台光" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W1JkbTf9no7XETxClYrcNEQXnod"/>
+</button>
+<figcaption>单依纯演唱会</figcaption>
+</figure><figure class="music-photo music-concert-4">
+<button aria-label="放大查看黄绮珊演唱会照片" class="music-photo-open" type="button">
+<img alt="黄绮珊演唱会：观众席前排的荧光棒与远处舞台" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HkRUboJgco5rpqxzPpQcgL3snLd"/>
+</button>
+<figcaption>黄绮珊演唱会</figcaption>
+</figure><div class="music-text music-copy-response"><h3 class="music-sub">耳机里听，现场也唱</h3><p>和伙伴们去 KTV 唱歌也是一种放松。熟悉的副歌一起接上来，一天的累就散了大半。</p></div></div>
 
-    <header class="music-head">
-      <p class="kicker">MUSIC</p>
-      <h2 class="sec-title">音乐是治愈的解药</h2>
-      <p class="music-lede">工作和日子里攒下的情绪，很多时候是音乐先接住的。戴上耳机把自己安顿下来，是我留给自己最常用的放松方式。</p>
-    </header>
+<div class="music-scene music-scene-festival"><div class="music-text music-copy-festival">
+<h3 class="music-sub">音乐节的白天与夜里</h3>
+<p>也去音乐节凑热闹。舞台、人群和露天的风凑在一起，歌听到一半，情绪就跟着起来了。</p>
+</div><figure class="music-photo music-photo--me">
+<button aria-label="放大查看音乐节本人留影" class="music-photo-open" type="button">
+<img alt="音乐节草坪上的本人留影" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RY8nbGxgBokpK4xNcm0cnk5fn1g"/>
+</button>
+<figcaption>我也在现场</figcaption>
+</figure><figure class="music-photo music-festival-1">
+<button aria-label="放大查看音乐节现场照片" class="music-photo-open" type="button">
+<img alt="音乐节现场：白日舞台上的群舞与彩带" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZlgLb4lBNoaPQFxb8uocTixRn0g"/>
+</button>
+<figcaption>音乐节现场</figcaption>
+</figure><figure class="music-photo music-festival-2">
+<button aria-label="放大查看音乐节现场照片" class="music-photo-open" type="button">
+<img alt="音乐节现场：白日舞台歌手演唱，前景观众举手" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EQnab8LWMoLmQ0xwwE9czfo7nkc"/>
+</button>
+<figcaption>音乐节现场</figcaption>
+</figure><figure class="music-photo music-festival-3">
+<button aria-label="放大查看音乐节现场照片" class="music-photo-open" type="button">
+<img alt="音乐节现场：夜场舞台歌手近景与台下人群" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QNKeb1AKwoJC11x3YeZcK9uBnQd"/>
+</button>
+<figcaption>音乐节现场</figcaption>
+</figure><figure class="music-photo music-festival-4">
+<button aria-label="放大查看音乐节现场照片" class="music-photo-open" type="button">
+<img alt="音乐节现场：夜场大屏上的歌手与舞台灯光" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L6StbyhWvoiz2exA8lhc7Prqnhg"/>
+</button>
+<figcaption>音乐节现场</figcaption>
+</figure></div>
 
-    <div class="music-block">
-      <div class="music-text">
-        <h3 class="music-sub">去现场听</h3>
-        <p>一直很喜欢粤语歌，觉得粤语本身就很好听；几句简单的用语和数数刚学会，也盼着能有广东的朋友多教教我。</p>
-        <p>碰上喜欢的歌手会想去现场，听乐队和人声挤在同一个空间里，和耳机里是两种心情。</p>
-      </div>
-      <div class="music-photos">
-        <figure class="music-photo">
-          <button class="music-photo-open" type="button" aria-label="放大查看邓紫棋演唱会照片">
-            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VKNxbngRUoOM4GxLbfjccPwvnDg" alt="邓紫棋演唱会：紫色场馆内，手持手机显示演唱会海报" loading="lazy">
-          </button>
-          <figcaption>邓紫棋演唱会</figcaption>
-        </figure>
-        <figure class="music-photo">
-          <button class="music-photo-open" type="button" aria-label="放大查看Jessie J演唱会照片">
-            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O87ObWM1BoRaGLxzy5lcdGD7ny2" alt="Jessie J演唱会：红幕舞台上歌手手持麦克风" loading="lazy">
-          </button>
-          <figcaption>Jessie J演唱会</figcaption>
-        </figure>
-        <figure class="music-photo">
-          <button class="music-photo-open" type="button" aria-label="放大查看单依纯演唱会照片">
-            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W1JkbTf9no7XETxClYrcNEQXnod" alt="单依纯演唱会：暗场大屏与绿调舞台光" loading="lazy">
-          </button>
-          <figcaption>单依纯演唱会</figcaption>
-        </figure>
-        <figure class="music-photo">
-          <button class="music-photo-open" type="button" aria-label="放大查看黄绮珊演唱会照片">
-            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HkRUboJgco5rpqxzPpQcgL3snLd" alt="黄绮珊演唱会：观众席前排的荧光棒与远处舞台" loading="lazy">
-          </button>
-          <figcaption>黄绮珊演唱会</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <p class="music-ktv">和伙伴们去 KTV 唱歌是常有的放松，熟悉的副歌一起接上来，一天的累就散了大半。</p>
-
-    <div class="music-block music-block--alt">
-      <div class="music-text">
-        <h3 class="music-sub">音乐节的白天与夜里</h3>
-        <p>也去音乐节凑热闹。舞台、人群和露天的风凑在一起，歌听到一半，情绪就跟着起来了。</p>
-      </div>
-      <div class="music-photos">
-        <figure class="music-photo">
-          <button class="music-photo-open" type="button" aria-label="放大查看音乐节现场照片">
-            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZlgLb4lBNoaPQFxb8uocTixRn0g" alt="音乐节现场：白日舞台上的群舞与彩带" loading="lazy">
-          </button>
-          <figcaption>音乐节现场</figcaption>
-        </figure>
-        <figure class="music-photo">
-          <button class="music-photo-open" type="button" aria-label="放大查看音乐节现场照片">
-            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EQnab8LWMoLmQ0xwwE9czfo7nkc" alt="音乐节现场：白日舞台歌手演唱，前景观众举手" loading="lazy">
-          </button>
-          <figcaption>音乐节现场</figcaption>
-        </figure>
-        <figure class="music-photo">
-          <button class="music-photo-open" type="button" aria-label="放大查看音乐节现场照片">
-            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QNKeb1AKwoJC11x3YeZcK9uBnQd" alt="音乐节现场：夜场舞台歌手近景与台下人群" loading="lazy">
-          </button>
-          <figcaption>音乐节现场</figcaption>
-        </figure>
-        <figure class="music-photo">
-          <button class="music-photo-open" type="button" aria-label="放大查看音乐节现场照片">
-            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L6StbyhWvoiz2exA8lhc7Prqnhg" alt="音乐节现场：夜场大屏上的歌手与舞台灯光" loading="lazy">
-          </button>
-          <figcaption>音乐节现场</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <figure class="music-photo music-photo--me">
-      <button class="music-photo-open" type="button" aria-label="放大查看音乐节本人留影">
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RY8nbGxgBokpK4xNcm0cnk5fn1g" alt="音乐节草坪上的本人留影" loading="lazy">
-      </button>
-      <figcaption>音乐节，自己</figcaption>
-    </figure>
-
-    <div class="music-list-block">
-      <h3 class="music-sub">循环里的音乐人</h3>
-      <ul class="music-list">
-        <li>
-          <span class="music-avatar"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XdnYbp7Tuo6HtSxyI0Tc3P0DnNf" alt="单依纯头像" style="object-position:50% 20%"></span>
-          <span class="music-name">单依纯</span>
-        </li>
-        <li>
-          <span class="music-avatar"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PpJ8bKCgZoFBWmxhfhQcEovWnvf" alt="邓紫棋头像" style="object-position:50% 25%"></span>
-          <span class="music-name">邓紫棋</span>
-        </li>
-        <li>
-          <span class="music-avatar"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FIqkbZqaBoXPR2xZUNscIgyunog" alt="黄绮珊头像" style="object-position:40% 30%"></span>
-          <span class="music-name">黄绮珊</span>
-        </li>
-        <li>
-          <span class="music-avatar"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V1eSb9edkooENYx0dw4cmQfmnu9" alt="林忆莲头像" style="object-position:50% 40%"></span>
-          <span class="music-name">林忆莲</span>
-        </li>
-        <li>
-          <span class="music-avatar"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RojUbiRnsoIDsGx7CLucDhrpnOb" alt="Tia袁娅维头像" style="object-position:50% 22%"></span>
-          <span class="music-name">Tia袁娅维</span>
-        </li>
-        <li>
-          <span class="music-avatar"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KlWubJcPqoZRJhxxVWqcxuDtnmh" alt="周兴哲头像" style="object-position:38% 30%"></span>
-          <span class="music-name">周兴哲</span>
-        </li>
-        <li>
-          <span class="music-avatar"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MN9ebjwCkonXDRxF40dc6Iobneh" alt="陶喆头像" style="object-position:46% 30%"></span>
-          <span class="music-name">陶喆</span>
-        </li>
-        <li>
-          <span class="music-avatar"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OrtIbI7XNoYKJAxLX0KcIAd1neg" alt="浦玉头像" style="object-position:62% 22%"></span>
-          <span class="music-name">浦玉</span>
-          <span class="music-follow">最近关注</span>
-        </li>
-        <li>
-          <span class="music-avatar"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Aw5gbTIwUoJUdpxR1WWcSCcwnfh" alt="祁紫檀头像" style="object-position:50% 40%"></span>
-          <span class="music-name">祁紫檀</span>
-          <span class="music-follow">最近关注</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="music-actions">
-      <a class="music-qq" href="https://c6.y.qq.com/base/fcgi-bin/u?__=pdCCiUQIqjVk" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+<div class="music-list-block">
+<h3 class="music-sub">循环里的音乐人</h3>
+<ul class="music-list">
+<li>
+<span class="music-avatar"><img alt="单依纯头像" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XdnYbp7Tuo6HtSxyI0Tc3P0DnNf" style="object-position:50% 20%"/></span>
+<span class="music-name">单依纯</span>
+</li>
+<li>
+<span class="music-avatar"><img alt="邓紫棋头像" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PpJ8bKCgZoFBWmxhfhQcEovWnvf" style="object-position:50% 25%"/></span>
+<span class="music-name">邓紫棋</span>
+</li>
+<li>
+<span class="music-avatar"><img alt="黄绮珊头像" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FIqkbZqaBoXPR2xZUNscIgyunog" style="object-position:40% 30%"/></span>
+<span class="music-name">黄绮珊</span>
+</li>
+<li>
+<span class="music-avatar"><img alt="林忆莲头像" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V1eSb9edkooENYx0dw4cmQfmnu9" style="object-position:50% 40%"/></span>
+<span class="music-name">林忆莲</span>
+</li>
+<li>
+<span class="music-avatar"><img alt="Tia袁娅维头像" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RojUbiRnsoIDsGx7CLucDhrpnOb" style="object-position:50% 22%"/></span>
+<span class="music-name">Tia袁娅维</span>
+</li>
+<li>
+<span class="music-avatar"><img alt="周兴哲头像" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KlWubJcPqoZRJhxxVWqcxuDtnmh" style="object-position:38% 30%"/></span>
+<span class="music-name">周兴哲</span>
+</li>
+<li>
+<span class="music-avatar"><img alt="陶喆头像" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MN9ebjwCkonXDRxF40dc6Iobneh" style="object-position:46% 30%"/></span>
+<span class="music-name">陶喆</span>
+</li>
+<li>
+<span class="music-avatar"><img alt="浦玉头像" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OrtIbI7XNoYKJAxLX0KcIAd1neg" style="object-position:62% 22%"/></span>
+<span class="music-name">浦玉</span>
+<span class="music-follow">最近关注</span>
+</li>
+<li>
+<span class="music-avatar"><img alt="祁紫檀头像" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Aw5gbTIwUoJUdpxR1WWcSCcwnfh" style="object-position:50% 40%"/></span>
+<span class="music-name">祁紫檀</span>
+<span class="music-follow">最近关注</span>
+</li>
+</ul>
+</div>
+<div class="music-actions">
+<a class="music-qq" href="https://c6.y.qq.com/base/fcgi-bin/u?__=pdCCiUQIqjVk" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
         我的QQ音乐
       </a>
-    </div>
-
-    <a class="music-back music-back--bottom" href="#interests" data-music-back>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+</div>
+<a class="music-back music-back--bottom" data-music-back="" href="#interests">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><line x1="19" x2="5" y1="12" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
       返回兴趣
     </a>
-  </div>
+</div>
 </section>
 <dialog class="music-photo-dialog" id="music-photo-dialog" aria-label="音乐照片大图">
   <button class="music-photo-close" type="button">关闭</button>
