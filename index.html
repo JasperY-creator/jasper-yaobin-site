@@ -1562,7 +1562,7 @@ body.music-active main > *:not(#view-music):not(#music-photo-dialog):not(#music-
       <button type="submit" class="music-qq music-share-submit" disabled data-pending-submit>提交（待提交通道接入）</button>
     </div>
   </form>
-  <!-- PENDING(submit-adapter): 提交走 service-role-only 的后端 RPC/Edge Function；Edge 服务端校验登录用户 JWT 的 uid，作者标识由服务端写入，前端不在 body 传 uid。路线：原生 REST，匿名会话 POST /auth/v1/signup（apikey 头），提交 POST /functions/v1/music-submit（Authorization: Bearer 会话 access_token + apikey 头）；Turnstile action music-wall，token 单次有效。门控 BACKEND_READY 未开：不建会话、不加载验证码、不 POST、不 localStorage、不假成功，输入保留。防刷/captcha/限流/审核在服务端，前端不拦全部提交。GET 只读列表走 Supabase REST（apikey 头；publishable key 非 JWT，不发 Bearer），只选五个展示列，可见性由服务端 RLS 控制。CORS：github origin https://jaspery-creator.github.io 待 Main 验证开放；mobile origin 未证实，门控保持 false。 -->
+  <!-- submit-adapter: 提交走 service-role-only 的后端 RPC/Edge Function；Edge 服务端校验登录用户 JWT 的 uid，作者标识由服务端写入，前端不在 body 传 uid。原生 REST：匿名会话 POST /auth/v1/signup（apikey 头，无 email/phone），提交 POST /functions/v1/music-submit（Authorization: Bearer 会话 access_token + apikey 头）；Turnstile action music-wall，token 单次有效。github 门控已开（函数部署、preflight 204 与 401 已实测），真人 POST 201 待用户首次真实留言；mobile 门控关闭。GET 只读列表走 Supabase REST（apikey 头；publishable key 非 JWT，不发 Bearer），只选五个展示列，可见性由服务端 RLS 控制。 -->
   <p class="music-share-note" data-pending="backend">留言墙为公开只读；提交需完成人机校验，内容经服务端校验后展示，不会保存到本地。</p>
 </dialog>
 
