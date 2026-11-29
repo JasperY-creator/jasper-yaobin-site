@@ -394,7 +394,6 @@ section[id]{scroll-margin-top:68px}
 .hand .tip{position:absolute;left:19px;top:1px;white-space:nowrap;font-size:10.5px;letter-spacing:.1em;color:var(--accent)}
 @keyframes handBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
 
-
 /* ===== 起点路线图 ===== */
 .path{position:relative;margin-top:6px}
 .path-item{position:relative;width:min(540px,92%);display:flex;gap:24px;align-items:flex-start;margin-bottom:72px}
@@ -922,7 +921,7 @@ body.music-active #view-music{display:block;min-height:100svh;background:var(--b
 body.music-active .topnav,
 body.music-active header.hero,
 body.music-active footer,
-body.music-active main > *:not(#view-music):not(#music-photo-dialog){display:none !important}
+body.music-active main > *:not(#view-music):not(#music-photo-dialog):not(#music-share-dialog){display:none !important}
 .music-inner{max-width:1080px;margin:0 auto;padding:72px 24px 64px}
 .music-back{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;letter-spacing:.08em;color:var(--accent);text-decoration:none;margin:0 0 34px}
 .music-back svg{width:15px;height:15px}
@@ -946,9 +945,8 @@ body.music-active main > *:not(#view-music):not(#music-photo-dialog){display:non
 .music-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .music-name{font-size:13.5px;color:var(--ink);white-space:nowrap}
 .music-follow{font-size:11px;color:var(--accent);letter-spacing:.04em}
-.music-group-divider{flex-basis:100%;width:100%;min-width:0;height:1px;margin:14px 0 2px;padding:0;background:var(--line)}
 .music-actions{margin-top:38px}
-.music-qq{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border:1px solid var(--accent);border-radius:2px;color:var(--accent);text-decoration:none;font-size:14px;letter-spacing:.04em}
+.music-qq{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border:1px solid var(--accent);border-radius:2px;color:var(--accent);text-decoration:none;font:inherit;font-size:14px;letter-spacing:.04em;background:none;cursor:pointer}
 .music-qq:hover{background:var(--accent);color:var(--bg)}
 .music-qq svg{width:15px;height:15px}
 .music-back--bottom{margin:44px 0 0}
@@ -999,12 +997,50 @@ body.music-active main > *:not(#view-music):not(#music-photo-dialog){display:non
 #view-music .music-daily{max-width:860px;margin:20px 0 40px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 #view-music .music-daily-copy{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 #view-music .music-list-block{margin-top:34px;padding-top:0;border-top:0}
+/* First-screen pick: left 12-person list, right pending 2026 chart slot. */
+#view-music .music-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;margin:0 0 40px}
+#view-music .music-pick-list{min-width:0}
+#view-music .music-pick-list .music-list-block{margin:0;padding-top:0;border-top:0}
+#view-music .music-pick-art{min-width:0;min-height:300px}
+#view-music .music-pick-art .music-sub{margin-bottom:10px}
+#view-music .music-pick-art img{width:100%;height:auto;object-fit:contain;display:block;border-radius:2px}
+/* Two fan scenes: equal cluster size, compact, no divider between scenes. */
+#view-music .music-scene{margin:22px 0 28px}
+#view-music .music-fan-index{margin-top:14px;justify-content:flex-start}
+#view-music .music-scene-festival .music-fan-index{justify-content:flex-end}
+/* Share form contract: real backend pending; wall reserved empty, no mock entries. */
+.music-share-dialog{border:0;background:var(--bg);color:var(--ink);padding:24px;width:min(460px,92vw);max-height:88vh}
+.music-share-dialog::backdrop{background:rgba(25,26,28,.7)}
+.music-share-form{display:grid;gap:16px;margin-top:18px}
+.music-share-field{display:grid;gap:6px}
+.music-share-field label{font-size:13.5px;color:var(--ink)}
+.music-share-field label .opt{color:var(--ink-soft);font-size:12px}
+.music-share-field input{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:10px 12px;border-radius:2px;width:100%}
+.music-share-note{font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+.music-share-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:6px}
+.music-share-submit[disabled]{opacity:.55;cursor:not-allowed}
+.music-share-captcha{display:flex;justify-content:center;padding:4px 0;min-height:0}
+.music-share-form-error{font-size:13px;color:var(--accent,#AE3B2C);line-height:1.6;margin:2px 0 0}
+.music-share-wall{margin-top:30px}
+.music-share-wall-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.music-share-wall-head .music-sub{font-size:18px;margin:0}
+.music-share-refresh{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;padding:6px 12px;border-radius:2px;cursor:pointer;min-height:38px}
+.music-share-refresh[disabled]{opacity:.55;cursor:not-allowed}
+.music-share-wall-status{font-size:13.5px;color:var(--ink-soft);line-height:1.7;margin:12px 0 0}
+.music-share-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
+.music-share-item{border:1px solid var(--line);background:var(--card);border-radius:2px;padding:14px 16px}
+.music-share-item-top{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--ink-soft)}
+.music-share-item-name{font-weight:600;color:var(--ink)}
+.music-share-item-copy{margin-top:6px;font-size:15px;line-height:1.7;color:var(--ink)}
 @media(hover:hover) and (pointer:fine){#view-music .music-fan .music-photo:hover{z-index:16;transform:translate(-50%,-12px) rotate(0deg)}}
 @media(max-width:719px){
  #view-music .music-inner{padding:38px 22px 44px}
  #view-music .music-scene,#view-music .music-scene-festival{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:28px 0 34px}
  #view-music .music-text{max-width:100%}
  #view-music .music-copy-festival{padding:0}
+ #view-music .music-pick{grid-template-columns:1fr;gap:24px;margin:0 0 30px}
+ #view-music .music-pick-art{min-height:0}
+ #view-music .music-fan-index,#view-music .music-scene-festival .music-fan-index{justify-content:flex-start}
  #view-music .music-sub{font-size:22px}
  #view-music .music-text p,#view-music .music-daily p{font-size:15px;line-height:1.9}
  #view-music .music-fan{height:268px;max-width:420px}
@@ -1064,6 +1100,7 @@ body.music-active main > *:not(#view-music):not(#music-photo-dialog){display:non
     <span>BEIJING · CN · 2026</span>
   </div>
 </header>
+
 
 <!-- ===== 视图：旅程 ===== -->
 <main>
@@ -1350,62 +1387,8 @@ body.music-active main > *:not(#view-music):not(#music-photo-dialog){display:non
 <h2 class="sec-title">音乐是治愈的解药</h2>
 <p class="music-lede">工作和日子里攒下的情绪，很多时候是音乐先接住的。戴上耳机把自己安顿下来，是我留给自己最常用的放松方式。</p>
 </header>
-<div class="music-scene music-scene-concert"><div class="music-text music-copy-opening">
-<h3 class="music-sub">去现场听</h3>
-<p>碰上喜欢的歌手会想去现场，听乐队和人声挤在同一个空间里，和耳机里是两种心情。</p>
-</div><div class="music-fan-album"><div class="music-fan music-fan--concert" role="group" aria-label="演唱会照片扇形相册"><figure class="music-photo music-concert-1">
-<button aria-label="放大查看邓紫棋演唱会照片" class="music-photo-open" type="button">
-<img alt="邓紫棋演唱会：紫色场馆内，手持手机显示演唱会海报" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VKNxbngRUoOM4GxLbfjccPwvnDg"/>
-</button>
-<figcaption>邓紫棋演唱会</figcaption>
-</figure><figure class="music-photo music-concert-2">
-<button aria-label="放大查看Jessie J演唱会照片" class="music-photo-open" type="button">
-<img alt="Jessie J演唱会：红幕舞台上歌手手持麦克风" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O87ObWM1BoRaGLxzy5lcdGD7ny2"/>
-</button>
-<figcaption>Jessie J演唱会</figcaption>
-</figure><figure class="music-photo music-concert-3">
-<button aria-label="放大查看单依纯演唱会照片" class="music-photo-open" type="button">
-<img alt="单依纯演唱会：暗场大屏与绿调舞台光" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W1JkbTf9no7XETxClYrcNEQXnod"/>
-</button>
-<figcaption>单依纯演唱会</figcaption>
-</figure><figure class="music-photo music-concert-4">
-<button aria-label="放大查看黄绮珊演唱会照片" class="music-photo-open" type="button">
-<img alt="黄绮珊演唱会：观众席前排的荧光棒与远处舞台" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HkRUboJgco5rpqxzPpQcgL3snLd"/>
-</button>
-<figcaption>黄绮珊演唱会</figcaption>
-</figure></div><div class="music-fan-index" aria-label="选择照片查看原图"><button type="button" data-fan-photo="0" aria-label="放大查看邓紫棋照片"><span>邓紫棋</span></button><button type="button" data-fan-photo="1" aria-label="放大查看Jessie J照片"><span>Jessie J</span></button><button type="button" data-fan-photo="2" aria-label="放大查看单依纯照片"><span>单依纯</span></button><button type="button" data-fan-photo="3" aria-label="放大查看黄绮珊照片"><span>黄绮珊</span></button></div></div></div>
-
-<div class="music-scene music-scene-festival"><div class="music-text music-copy-festival">
-<h3 class="music-sub">音乐节的白天与夜里</h3>
-<p>也去音乐节凑热闹。舞台、人群和露天的风凑在一起，歌听到一半，情绪就跟着起来了。</p>
-</div><div class="music-fan-album"><div class="music-fan music-fan--festival" role="group" aria-label="音乐节照片扇形相册"><figure class="music-photo music-photo--me">
-<button aria-label="放大查看音乐节本人留影" class="music-photo-open" type="button">
-<img alt="音乐节草坪上的本人留影" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RY8nbGxgBokpK4xNcm0cnk5fn1g"/>
-</button>
-<figcaption>我也在现场</figcaption>
-</figure><figure class="music-photo music-festival-1">
-<button aria-label="放大查看音乐节现场照片" class="music-photo-open" type="button">
-<img alt="音乐节现场：白日舞台上的群舞与彩带" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZlgLb4lBNoaPQFxb8uocTixRn0g"/>
-</button>
-<figcaption>音乐节现场</figcaption>
-</figure><figure class="music-photo music-festival-2">
-<button aria-label="放大查看音乐节现场照片" class="music-photo-open" type="button">
-<img alt="音乐节现场：白日舞台歌手演唱，前景观众举手" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EQnab8LWMoLmQ0xwwE9czfo7nkc"/>
-</button>
-<figcaption>音乐节现场</figcaption>
-</figure><figure class="music-photo music-festival-3">
-<button aria-label="放大查看音乐节现场照片" class="music-photo-open" type="button">
-<img alt="音乐节现场：夜场舞台歌手近景与台下人群" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QNKeb1AKwoJC11x3YeZcK9uBnQd"/>
-</button>
-<figcaption>音乐节现场</figcaption>
-</figure><figure class="music-photo music-festival-4">
-<button aria-label="放大查看音乐节现场照片" class="music-photo-open" type="button">
-<img alt="音乐节现场：夜场大屏上的歌手与舞台灯光" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L6StbyhWvoiz2exA8lhc7Prqnhg"/>
-</button>
-<figcaption>音乐节现场</figcaption>
-</figure></div><div class="music-fan-index" aria-label="选择照片查看原图"><button type="button" data-fan-photo="0" aria-label="放大查看我也在现场照片"><span>我也在现场</span></button><button type="button" data-fan-photo="1" aria-label="放大查看日场 · 01照片"><span>日场 · 01</span></button><button type="button" data-fan-photo="2" aria-label="放大查看日场 · 02照片"><span>日场 · 02</span></button><button type="button" data-fan-photo="3" aria-label="放大查看夜场 · 01照片"><span>夜场 · 01</span></button><button type="button" data-fan-photo="4" aria-label="放大查看夜场 · 02照片"><span>夜场 · 02</span></button></div></div></div>
-
-<section class="music-daily" aria-labelledby="music-daily-title"><h3 id="music-daily-title" class="music-sub">不在现场的时候</h3><div class="music-daily-copy"><p>和伙伴们去 KTV 唱歌，也是我喜欢的放松方式。熟悉的副歌一起接上来，一天的累就散了大半。</p><p>也一直很喜欢粤语歌，觉得粤语本身就很好听。刚学会几句简单用语和数数，盼着有广东的朋友多教教我。</p></div></section>
+<div class="music-pick">
+<div class="music-pick-list">
 <div class="music-list-block">
 <h3 class="music-sub">循环里的音乐人</h3>
 <ul class="music-list">
@@ -1437,7 +1420,6 @@ body.music-active main > *:not(#view-music):not(#music-photo-dialog){display:non
 <span class="music-avatar"><img alt="Adele头像" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z3ufbKV3GoPnM8x6LSRcgYe3nLh" style="object-position:38% 32%"/></span>
 <span class="music-name">Adele</span>
 </li>
-<li class="music-group-divider" aria-hidden="true"></li>
 <li>
 <span class="music-avatar"><img alt="周兴哲头像" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KlWubJcPqoZRJhxxVWqcxuDtnmh" style="object-position:38% 30%"/></span>
 <span class="music-name">周兴哲</span>
@@ -1450,7 +1432,6 @@ body.music-active main > *:not(#view-music):not(#music-photo-dialog){display:non
 <span class="music-avatar"><img alt="王力宏头像" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Bth2bbBjRo11wSxe0CLcQee6n1g" style="object-position:62% 28%"/></span>
 <span class="music-name">王力宏</span>
 </li>
-<li class="music-group-divider" aria-hidden="true"></li>
 <li>
 <span class="music-avatar"><img alt="浦玉头像" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OrtIbI7XNoYKJAxLX0KcIAd1neg" style="object-position:62% 22%"/></span>
 <span class="music-name">浦玉</span>
@@ -1463,11 +1444,88 @@ body.music-active main > *:not(#view-music):not(#music-photo-dialog){display:non
 </li>
 </ul>
 </div>
+</div>
+<div class="music-pick-art">
+<h3 class="music-sub">2026，我的听歌偏爱</h3>
+<img alt="2026听歌偏爱榜单：单依纯29%、林忆莲4%、小霞3%、蜜雪冰城2%" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X2fWbUQ4noKXxHxi4J1cfbiSnHg">
+</div>
+</div>
+
+<div class="music-scene music-scene-concert"><div class="music-text music-copy-opening">
+<h3 class="music-sub">去现场听</h3>
+<p>碰上喜欢的歌手会想去现场，听乐队和人声挤在同一个空间里，和耳机里是两种心情。</p>
+<div class="music-fan-index" aria-label="选择照片查看原图"><button type="button" data-fan-photo="0" aria-label="放大查看邓紫棋照片"><span>邓紫棋</span></button><button type="button" data-fan-photo="1" aria-label="放大查看Jessie J照片"><span>Jessie J</span></button><button type="button" data-fan-photo="2" aria-label="放大查看单依纯照片"><span>单依纯</span></button><button type="button" data-fan-photo="3" aria-label="放大查看黄绮珊照片"><span>黄绮珊</span></button></div>
+</div><div class="music-fan-album"><div class="music-fan music-fan--concert" role="group" aria-label="演唱会照片扇形相册"><figure class="music-photo music-concert-1">
+<button aria-label="放大查看邓紫棋演唱会照片" class="music-photo-open" type="button">
+<img alt="邓紫棋演唱会：紫色场馆内，手持手机显示演唱会海报" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VKNxbngRUoOM4GxLbfjccPwvnDg"/>
+</button>
+<figcaption>邓紫棋演唱会</figcaption>
+</figure><figure class="music-photo music-concert-2">
+<button aria-label="放大查看Jessie J演唱会照片" class="music-photo-open" type="button">
+<img alt="Jessie J演唱会：红幕舞台上歌手手持麦克风" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O87ObWM1BoRaGLxzy5lcdGD7ny2"/>
+</button>
+<figcaption>Jessie J演唱会</figcaption>
+</figure><figure class="music-photo music-concert-3">
+<button aria-label="放大查看单依纯演唱会照片" class="music-photo-open" type="button">
+<img alt="单依纯演唱会：暗场大屏与绿调舞台光" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W1JkbTf9no7XETxClYrcNEQXnod"/>
+</button>
+<figcaption>单依纯演唱会</figcaption>
+</figure><figure class="music-photo music-concert-4">
+<button aria-label="放大查看黄绮珊演唱会照片" class="music-photo-open" type="button">
+<img alt="黄绮珊演唱会：观众席前排的荧光棒与远处舞台" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HkRUboJgco5rpqxzPpQcgL3snLd"/>
+</button>
+<figcaption>黄绮珊演唱会</figcaption>
+</figure></div></div></div>
+
+<div class="music-scene music-scene-festival"><div class="music-fan-album"><div class="music-fan music-fan--festival" role="group" aria-label="音乐节照片扇形相册"><figure class="music-photo music-photo--me">
+<button aria-label="放大查看音乐节本人留影" class="music-photo-open" type="button">
+<img alt="音乐节草坪上的本人留影" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RY8nbGxgBokpK4xNcm0cnk5fn1g"/>
+</button>
+<figcaption>我也在现场</figcaption>
+</figure><figure class="music-photo music-festival-1">
+<button aria-label="放大查看音乐节现场照片" class="music-photo-open" type="button">
+<img alt="音乐节现场：白日舞台上的群舞与彩带" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZlgLb4lBNoaPQFxb8uocTixRn0g"/>
+</button>
+<figcaption>音乐节现场</figcaption>
+</figure><figure class="music-photo music-festival-2">
+<button aria-label="放大查看音乐节现场照片" class="music-photo-open" type="button">
+<img alt="音乐节现场：白日舞台歌手演唱，前景观众举手" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EQnab8LWMoLmQ0xwwE9czfo7nkc"/>
+</button>
+<figcaption>音乐节现场</figcaption>
+</figure><figure class="music-photo music-festival-3">
+<button aria-label="放大查看音乐节现场照片" class="music-photo-open" type="button">
+<img alt="音乐节现场：夜场舞台歌手近景与台下人群" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QNKeb1AKwoJC11x3YeZcK9uBnQd"/>
+</button>
+<figcaption>音乐节现场</figcaption>
+</figure><figure class="music-photo music-festival-4">
+<button aria-label="放大查看音乐节现场照片" class="music-photo-open" type="button">
+<img alt="音乐节现场：夜场大屏上的歌手与舞台灯光" loading="lazy" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L6StbyhWvoiz2exA8lhc7Prqnhg"/>
+</button>
+<figcaption>音乐节现场</figcaption>
+</figure></div></div><div class="music-text music-copy-festival">
+<h3 class="music-sub">音乐节的白天与夜里</h3>
+<p>也去音乐节凑热闹。舞台、人群和露天的风凑在一起，歌听到一半，情绪就跟着起来了。</p>
+<div class="music-fan-index" aria-label="选择照片查看原图"><button type="button" data-fan-photo="0" aria-label="放大查看我也在现场照片"><span>我也在现场</span></button><button type="button" data-fan-photo="1" aria-label="放大查看日场 · 01照片"><span>日场 · 01</span></button><button type="button" data-fan-photo="2" aria-label="放大查看日场 · 02照片"><span>日场 · 02</span></button><button type="button" data-fan-photo="3" aria-label="放大查看夜场 · 01照片"><span>夜场 · 01</span></button><button type="button" data-fan-photo="4" aria-label="放大查看夜场 · 02照片"><span>夜场 · 02</span></button></div>
+</div></div>
+
+<section class="music-daily" aria-labelledby="music-daily-title"><h3 id="music-daily-title" class="music-sub">不在现场的时候</h3><div class="music-daily-copy"><p>和伙伴们去 KTV 唱歌，也是我喜欢的放松方式。熟悉的副歌一起接上来，一天的累就散了大半。</p><p>也一直很喜欢粤语歌，觉得粤语本身就很好听。刚学会几句简单用语和数数，盼着有广东的朋友多教教我。</p></div></section>
 <div class="music-actions">
 <a class="music-qq" href="https://c6.y.qq.com/base/fcgi-bin/u?__=pdCCiUQIqjVk" rel="noopener noreferrer" target="_blank">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-        我的QQ音乐
+        关注我的QQ音乐
       </a>
+<button type="button" class="music-qq" data-share-open aria-haspopup="dialog" aria-controls="music-share-dialog">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+        留下一首歌
+      </button>
+</div>
+<div class="music-share-wall" id="music-share-wall" aria-live="polite">
+  <div class="music-share-wall-head">
+    <h3 class="music-sub">大家留下的歌</h3>
+    <button type="button" class="music-share-refresh" data-wall-refresh disabled>刷新</button>
+  </div>
+  <p class="music-share-wall-status" data-wall-status>正在加载留言…</p>
+  <ul class="music-share-list" data-wall-list hidden></ul>
 </div>
 <a class="music-back music-back--bottom" data-music-back="" href="#interests">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><line x1="19" x2="5" y1="12" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
@@ -1479,6 +1537,33 @@ body.music-active main > *:not(#view-music):not(#music-photo-dialog){display:non
   <button class="music-photo-close" type="button">关闭</button>
   <img alt="放大查看原图" src="">
   <p class="music-photo-caption"></p>
+</dialog>
+<dialog class="music-share-dialog" id="music-share-dialog" aria-labelledby="music-share-title">
+  <button class="music-photo-close" type="button" data-share-close>关闭</button>
+  <h3 class="music-sub" id="music-share-title">分享我的音乐</h3>
+  <p class="music-share-note">留下你最近在听的歌。歌手和最近一首歌必填，昵称可选；留空昵称会显示为“匿名”。</p>
+  <form class="music-share-form" id="music-share-form" novalidate>
+    <div class="music-share-field">
+      <label for="share-like-artist">歌手 <span aria-hidden="true">*</span></label>
+      <input id="share-like-artist" name="like_artist" type="text" maxlength="50" required autocomplete="off" placeholder="歌手名">
+    </div>
+    <div class="music-share-field">
+      <label for="share-now-song">最近一首歌 <span aria-hidden="true">*</span></label>
+      <input id="share-now-song" name="now_song" type="text" maxlength="100" required autocomplete="off" placeholder="歌名">
+    </div>
+    <div class="music-share-field">
+      <label for="share-nickname">昵称 <span class="opt">（可选，最多20字）</span></label>
+      <input id="share-nickname" name="nickname" type="text" maxlength="20" autocomplete="off" placeholder="不填则显示匿名">
+    </div>
+    <div class="music-share-captcha" data-captcha hidden></div>
+    <p class="music-share-form-error" data-form-error role="alert" hidden></p>
+    <div class="music-share-actions">
+      <button type="button" class="music-qq" data-share-close>取消</button>
+      <button type="submit" class="music-qq music-share-submit" disabled data-pending-submit>提交（待提交通道接入）</button>
+    </div>
+  </form>
+  <!-- PENDING(submit-adapter): 提交走 service-role-only 的后端 RPC/Edge Function；Edge 服务端校验登录用户 JWT 的 uid，作者标识由服务端写入，前端不在 body 传 uid。路线：原生 REST，匿名会话 POST /auth/v1/signup（apikey 头），提交 POST /functions/v1/music-submit（Authorization: Bearer 会话 access_token + apikey 头）；Turnstile action music-wall，token 单次有效。门控 BACKEND_READY 未开：不建会话、不加载验证码、不 POST、不 localStorage、不假成功，输入保留。防刷/captcha/限流/审核在服务端，前端不拦全部提交。GET 只读列表走 Supabase REST（apikey 头；publishable key 非 JWT，不发 Bearer），只选五个展示列，可见性由服务端 RLS 控制。CORS：github origin https://jaspery-creator.github.io 待 Main 验证开放；mobile origin 未证实，门控保持 false。 -->
+  <p class="music-share-note" data-pending="backend">留言墙为公开只读；提交需完成人机校验，内容经服务端校验后展示，不会保存到本地。</p>
 </dialog>
 
 <dialog class="hobby-dialog" id="hobby-dialog" aria-labelledby="hobby-dialog-title">
@@ -1722,7 +1807,6 @@ body.music-active main > *:not(#view-music):not(#music-photo-dialog){display:non
 </div>
 
 
-
 <script>
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1904,7 +1988,6 @@ body.music-active main > *:not(#view-music):not(#music-photo-dialog){display:non
       lastX = x;
       frameTo(x);
     }
-
 
     function lightOn(i){
       if(litAt === i) return;
@@ -2457,7 +2540,6 @@ buttons.forEach(function(b,i){b.addEventListener('click',function(){choose(b.get
 function hash(){var name=location.hash.replace(/^#m2-/, '');if(name==='trade'||name==='language'||name==='feishu')choose(name,false,false)}hash();window.addEventListener('hashchange',hash);
 })();
 
-
 (function(){var d=document.getElementById('main-event-photo-dialog'),previous;
 if(!d)return;
 Array.prototype.forEach.call(document.querySelectorAll('#main-intern .photo-open'),function(b){b.addEventListener('click',function(){previous=b;var im=b.querySelector('img');d.querySelector('img').src=im.src;d.querySelector('img').alt=im.alt;d.querySelector('.photo-caption').textContent=b.parentNode.querySelector('figcaption').textContent;if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','')})});
@@ -2562,10 +2644,10 @@ d.addEventListener('close',function(){if(previous)previous.focus()});
 </script>
 <script id="music-fan-behavior">
 (function(){
- var albums=document.querySelectorAll('#view-music .music-fan-album');
- Array.prototype.forEach.call(albums,function(album){
-  var photos=album.querySelectorAll('.music-photo');
-  var links=album.querySelectorAll('[data-fan-photo]');
+ var scenes=document.querySelectorAll('#view-music .music-scene');
+ Array.prototype.forEach.call(scenes,function(scene){
+  var photos=scene.querySelectorAll('.music-fan-album .music-photo');
+  var links=scene.querySelectorAll('.music-text [data-fan-photo]');
   Array.prototype.forEach.call(links,function(link){
    var figure=photos[parseInt(link.getAttribute('data-fan-photo'),10)];
    if(!figure)return;
@@ -2576,5 +2658,261 @@ d.addEventListener('close',function(){if(previous)previous.focus()});
  });
 })();
 </script>
+<script id="music-share-behavior">
+(function(){
+  /* ---- 对话框 ---- */
+  var dialog=document.getElementById('music-share-dialog');
+  if(!dialog)return;
+  var openBtns=document.querySelectorAll('[data-share-open]');
+  var closeBtns=dialog.querySelectorAll('[data-share-close]');
+  function open(){ if(typeof dialog.showModal==='function')dialog.showModal(); else dialog.setAttribute('open',''); }
+  function close(){ if(typeof dialog.close==='function')dialog.close(); else dialog.removeAttribute('open',''); }
+  Array.prototype.forEach.call(openBtns,function(b){b.addEventListener('click',open);});
+  Array.prototype.forEach.call(closeBtns,function(b){b.addEventListener('click',close);});
+  dialog.addEventListener('click',function(e){ if(e.target!==dialog)return; var r=dialog.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close(); });
+
+  /* ---- 后端配置（分站门控） ----
+     路线：单文件原生 REST fetch，不引入 Supabase SDK。
+     - 匿名会话：POST {URL}/auth/v1/signup（无 email/phone，无 Auth 托管 captcha），仅 apikey 头；兼容扁平与 session 两种结构的 access_token。
+     - 提交：POST {URL}/functions/v1/music-submit，Authorization: Bearer <access_token> + apikey 头；body 不传 uid。
+     - Turnstile：公开 sitekey，action music-wall，token 逐 POST 一次挑战、不复用；signup 不与提交 captcha 混用 token。
+     github：函数已部署，preflight 204 与无 session 401 已实测；真人 POST 201 留待用户首次真实留言。mobile：origin 未证实，保持关闭。
+     publishable key 不是 JWT，不放进 Bearer；不接触 secret；会话仅内存保存，不写 localStorage。 */
+  var SUPABASE_URL='https://xjrcdavzrvchhvvhxmfz.supabase.co';
+  var SUPABASE_ANON='sb_publishable_DkyRnFWQvmamddqmkdPxLQ_30IPn6x-';
+  var TABLE='jasper_music_messages';
+  var SELECT='id,created_at,like_artist,now_song,nickname';
+  var LIMIT=20;
+  var SUBMIT_PATH='/functions/v1/music-submit';
+  var TURNSTILE_SITEKEY='0x4AAAAAAGYop4qaglx6fN7i';
+  var TURNSTILE_ACTION='music-wall';
+  var STATION='github'; // main/mirror=github origin；mobile staged 用 'mobile'
+  var BACKEND_READY={ github:true, mobile:false };
+  function backendReady(){ return BACKEND_READY[STATION]===true; }
+
+  /* ---- 留言墙：Supabase REST 只读 ----
+     只选五个展示列；author_uid 等内部列不读取；可见性由服务端 RLS(visible-only) 控制，前端不传 is_visible 过滤。 */
+  var wall=document.getElementById('music-share-wall');
+  var statusEl=wall?wall.querySelector('[data-wall-status]'):null;
+  var listEl=wall?wall.querySelector('[data-wall-list]'):null;
+  var refreshBtn=wall?wall.querySelector('[data-wall-refresh]'):null;
+  var loaded=false, loading=false;
+
+  function clean(v){ return typeof v==='string' ? v.trim() : (v==null ? '' : String(v).trim()); }
+  function fmtDate(iso){
+    if(!iso) return '';
+    var d=new Date(iso);
+    if(isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('zh-CN',{year:'numeric',month:'short',day:'numeric'});
+  }
+  function setState(state){
+    if(!statusEl) return;
+    var texts={loading:'正在加载留言…',pending:'留言墙还在初始化，稍后再来看看。',error:'暂时连不上留言墙，稍后刷新试试。',empty:'还没有留言，来留下第一首歌吧。',ready:''};
+    statusEl.textContent=texts[state]||'';
+    if(listEl){ listEl.hidden=state!=='ready'; }
+    if(refreshBtn){ refreshBtn.disabled=(state==='loading'); }
+  }
+  function renderRows(rows){
+    if(!listEl) return;
+    listEl.textContent='';
+    var valid=[];
+    rows.forEach(function(row){
+      var artist=clean(row.like_artist), song=clean(row.now_song);
+      if(!artist||!song) return;
+      valid.push({artist:artist,song:song,nick:clean(row.nickname)||'匿名',date:fmtDate(row.created_at)});
+    });
+    if(valid.length===0){ setState('empty'); return; }
+    valid.forEach(function(item){
+      var li=document.createElement('li'); li.className='music-share-item';
+      var top=document.createElement('div'); top.className='music-share-item-top';
+      var name=document.createElement('span'); name.className='music-share-item-name'; name.textContent=item.nick;
+      var date=document.createElement('span'); date.textContent=item.date;
+      top.appendChild(name); top.appendChild(date);
+      var copy=document.createElement('div'); copy.className='music-share-item-copy';
+      copy.textContent=item.artist+' · '+item.song;
+      li.appendChild(top); li.appendChild(copy);
+      listEl.appendChild(li);
+    });
+    setState('ready');
+  }
+  function fetchWall(force){
+    if(loading) return;
+    loading=true; setState('loading');
+    var url=SUPABASE_URL+'/rest/v1/'+TABLE+'?select='+SELECT+'&order=created_at.desc,id.desc&limit='+LIMIT;
+    fetch(url,{headers:{apikey:SUPABASE_ANON,Accept:'application/json'},cache:'no-store'})
+      .then(function(res){
+        if(res.status===404){ loading=false; setState('pending'); return null; }
+        if(!res.ok){ loading=false; setState('error'); return null; }
+        return res.json().then(function(rows){
+          loading=false;
+          if(!Array.isArray(rows)){ setState('error'); return; }
+          loaded=true; renderRows(rows);
+        });
+      })
+      .catch(function(){ loading=false; setState('error'); });
+  }
+  if(refreshBtn){ refreshBtn.addEventListener('click',function(){ loaded=false; fetchWall(); }); }
+  function maybeLoad(){ if(location.hash==='#music' && !loaded && !loading) fetchWall(); }
+  window.addEventListener('load',maybeLoad);
+  window.addEventListener('hashchange',maybeLoad);
+
+  /* ---- 表单与提交接线（门控关闭时不发任何请求） ---- */
+  var form=document.getElementById('music-share-form');
+  if(!form) return;
+  var artistInput=form.querySelector('[name=like_artist]');
+  var songInput=form.querySelector('[name=now_song]');
+  var nickInput=form.querySelector('[name=nickname]');
+  var submitBtn=form.querySelector('[data-pending-submit]');
+  var captchaBox=dialog.querySelector('[data-captcha]');
+  var formError=dialog.querySelector('[data-form-error]');
+
+  function codePointLen(s){ return Array.from(s).length; }
+  function hasControl(s){ return Array.from(s).some(function(ch){ var c=ch.codePointAt(0)||0; return c<=0x1f||c===0x7f; }); }
+  function cleanField(v,max){
+    if(typeof v!=='string') return {value:'',ok:false};
+    var t=v.replace(/\s+/g,' ').trim();
+    if(codePointLen(t)<1||codePointLen(t)>max||hasControl(t)) return {value:'',ok:false};
+    return {value:t,ok:true};
+  }
+  function completeItem(it){
+    if(!it||typeof it!=='object') return false;
+    return !!(it.id && it.created_at && clean(it.like_artist) && clean(it.now_song));
+  }
+  function showError(msg){
+    if(!formError) return;
+    formError.textContent=msg||'';
+    formError.hidden=!msg;
+  }
+
+  /* 匿名会话：内存保存，不持久化；不循环注册；无 token 不提交。 */
+  var session=null, sessionPromise=null;
+  function ensureSession(){
+    if(session && session.access_token) return Promise.resolve(session);
+    if(sessionPromise) return sessionPromise;
+    sessionPromise=fetch(SUPABASE_URL+'/auth/v1/signup',{
+      method:'POST',
+      headers:{apikey:SUPABASE_ANON,'Content-Type':'application/json'},
+      body:JSON.stringify({data:{}})
+    }).then(function(res){ return res.json().then(function(data){ return {res:res,data:data}; }); })
+      .then(function(r){
+        sessionPromise=null;
+        var d=r.data||{};
+        var s=d.session||d;
+        var token=s&&s.access_token;
+        if(r.res.ok && token){ session={access_token:token,refresh_token:(s.refresh_token||'')}; return session; }
+        var e=new Error('anonymous_session_failed'); e.status=r.res.status; throw e;
+      })
+      .catch(function(e){ sessionPromise=null; throw e; });
+    return sessionPromise;
+  }
+
+  /* Turnstile：仅在门控开启后按需加载；token 单次有效，失败后 reset 不复用。 */
+  var turnstileWidget=null, turnstilePromise=null;
+  function loadTurnstile(){
+    if(window.turnstile) return Promise.resolve();
+    if(turnstilePromise) return turnstilePromise;
+    turnstilePromise=new Promise(function(resolve,reject){
+      var s=document.createElement('script');
+      s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async=true;
+      s.onload=function(){ resolve(); };
+      s.onerror=function(){ reject(new Error('turnstile_load_failed')); };
+      document.head.appendChild(s);
+    });
+    return turnstilePromise;
+  }
+  function renderCaptcha(){
+    if(!captchaBox) return Promise.resolve(null);
+    return loadTurnstile().then(function(){
+      if(!window.turnstile || !captchaBox) return null;
+      captchaBox.hidden=false;
+      return new Promise(function(resolve){
+        turnstileWidget=window.turnstile.render(captchaBox,{
+          sitekey:TURNSTILE_SITEKEY, action:TURNSTILE_ACTION,
+          callback:function(){ resolve(); },
+          'error-callback':function(){ resolve(null); }
+        });
+      });
+    });
+  }
+  function captchaToken(){ return window.turnstile && turnstileWidget!=null ? (window.turnstile.getResponse(turnstileWidget)||'') : ''; }
+  function resetCaptcha(){ if(window.turnstile && turnstileWidget!=null){ try{ window.turnstile.reset(turnstileWidget); }catch(_){} } }
+
+  function setSubmitting(on){
+    var ready=backendReady();
+    if(submitBtn){ submitBtn.disabled=on||!ready; submitBtn.textContent=on?'提交中…':(ready?'提交':'提交（待提交通道接入）'); }
+    if(artistInput) artistInput.disabled=on;
+    if(songInput) songInput.disabled=on;
+    if(nickInput) nickInput.disabled=on;
+  }
+  setSubmitting(false);
+
+  async function handleSubmit(e){
+    e.preventDefault();
+    showError('');
+    /* 门控：函数未部署 / 未验证 CORS 前拦截，不建会话、不加载验证码、不发 POST，输入保留。 */
+    if(!backendReady()){
+      showError(STATION==='mobile'?'当前移动入口暂未开放提交，可前往主站分享。':'提交通道暂未开放。');
+      return;
+    }
+
+    var artist=cleanField(artistInput?artistInput.value:'',50);
+    var song=cleanField(songInput?songInput.value:'',100);
+    var nickRaw=nickInput?nickInput.value:'';
+    var nick=cleanField(nickRaw,20);
+    if(!artist.ok||!song.ok||(nickRaw.trim()&&!nick.ok)){
+      showError('请检查：歌手 1–50 字、最近一首歌 1–100 字、昵称 1–20 字。');
+      resetCaptcha(); return;
+    }
+
+    setSubmitting(true);
+    try{
+      var sess=await ensureSession();
+      await renderCaptcha();
+      var token=captchaToken();
+      if(!token) throw new Error('captcha_missing');
+
+      var controller=new AbortController();
+      var timer=setTimeout(function(){ controller.abort(); },15000);
+      var res=await fetch(SUPABASE_URL+SUBMIT_PATH,{
+        method:'POST',
+        headers:{apikey:SUPABASE_ANON,Authorization:'Bearer '+sess.access_token,'Content-Type':'application/json'},
+        body:JSON.stringify({like_artist:artist.value,now_song:song.value,nickname:nick.value,captcha_token:token}),
+        signal:controller.signal
+      });
+      clearTimeout(timer);
+      var data=null; try{ data=await res.json(); }catch(_){}
+
+      if(res.status===201 && data && data.ok && completeItem(data.item)){
+        form.reset(); resetCaptcha(); showError(''); fetchWall(true); return;
+      }
+      resetCaptcha(); // 单次挑战 token 不复用
+      if(res.status===429){
+        var code=data&&data.error&&data.error.code;
+        var ra=data&&data.error&&data.error.retry_after_seconds;
+        showError(code==='rate_limited_daily'?'今日留言已达上限，请明天再试。':(ra?('留言太频繁，请 '+ra+' 秒后再试。'):'留言太频繁，稍后再试。'));
+      }else if(res.status===401){ session=null; showError('登录态失效，请重新打开表单再试。'); }
+      else if(data&&data.error&&data.error.code==='validation'){ showError('内容未通过校验，请检查后重试。'); }
+      else if(data&&data.error&&data.error.code==='captcha_failed'){ showError('人机校验未通过，请刷新后重试。'); }
+      else{ showError('提交失败，请稍后再试。'); }
+    }catch(err){
+      resetCaptcha();
+      var msg='网络异常，请稍后再试。';
+      if(err && err.name==='AbortError') msg='请求超时，请稍后再试。';
+      else if(err && err.message==='anonymous_session_failed') msg='匿名会话创建失败，请稍后再试。';
+      else if(err && err.message==='captcha_missing') msg='请先完成人机校验后再提交。';
+      else if(err && err.message==='turnstile_load_failed') msg='人机校验加载失败，请稍后再试。';
+      showError(msg);
+    }finally{
+      setSubmitting(false);
+    }
+  }
+  form.addEventListener('submit',handleSubmit);
+
+  /* 对话框打开且门控开启时再渲染验证码；门控关闭不加载外部脚本。 */
+  dialog.addEventListener('open',function(){ if(backendReady()){ renderCaptcha(); } });
+})();
+</script>
+
 </body>
 </html>
