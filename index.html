@@ -2665,7 +2665,7 @@ d.addEventListener('close',function(){if(previous)previous.focus()});
   if(!dialog)return;
   var openBtns=document.querySelectorAll('[data-share-open]');
   var closeBtns=dialog.querySelectorAll('[data-share-close]');
-  function open(){ if(typeof dialog.showModal==='function')dialog.showModal(); else dialog.setAttribute('open',''); }
+  function open(){ if(typeof dialog.showModal==='function')dialog.showModal(); else dialog.setAttribute('open',''); if(backendReady()) renderCaptcha(); }
   function close(){ if(typeof dialog.close==='function')dialog.close(); else dialog.removeAttribute('open',''); }
   Array.prototype.forEach.call(openBtns,function(b){b.addEventListener('click',open);});
   Array.prototype.forEach.call(closeBtns,function(b){b.addEventListener('click',close);});
