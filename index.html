@@ -2665,8 +2665,8 @@ d.addEventListener('close',function(){if(previous)previous.focus()});
   if(!dialog)return;
   var openBtns=document.querySelectorAll('[data-share-open]');
   var closeBtns=dialog.querySelectorAll('[data-share-close]');
-  function open(){ if(typeof dialog.showModal==='function')dialog.showModal(); else dialog.setAttribute('open',''); if(backendReady()) renderCaptcha(); }
-  function close(){ if(typeof dialog.close==='function')dialog.close(); else dialog.removeAttribute('open',''); }
+  function open(){ if(typeof dialog.showModal==='function')dialog.showModal(); else dialog.setAttribute('open',''); prepareCaptcha(); }
+  function close(){ cancelPending(); if(typeof dialog.close==='function')dialog.close(); else dialog.removeAttribute('open',''); }
   Array.prototype.forEach.call(openBtns,function(b){b.addEventListener('click',open);});
   Array.prototype.forEach.call(closeBtns,function(b){b.addEventListener('click',close);});
   dialog.addEventListener('click',function(e){ if(e.target!==dialog)return; var r=dialog.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close(); });
@@ -2689,6 +2689,44 @@ d.addEventListener('close',function(){if(previous)previous.focus()});
   var STATION='github'; // main/mirror=github origin；mobile staged 用 'mobile'
   var BACKEND_READY={ github:true, mobile:false };
   function backendReady(){ return BACKEND_READY[STATION]===true; }
+
+  /* 截止时间覆盖连接与响应正文；即使浏览器中止失效也会解除等待。 */
+  function requestJson(url,options,ms,timeoutCode){
+    return new Promise(function(resolve,reject){
+      var done=false, timer=null;
+      var controller=typeof AbortController==='function'?new AbortController():null;
+      var external=options&&options.signal;
+      var opts=Object.assign({},options||{});
+      function finish(err,result){
+        if(done)return;
+        done=true; clearTimeout(timer);
+        if(external)external.removeEventListener('abort',cancel);
+        if(err)reject(err); else resolve(result);
+      }
+      function cancel(){
+        var err=new Error('request_cancelled'); err.name='AbortError';
+        finish(err); if(controller)controller.abort();
+      }
+      if(external&&external.aborted){cancel();return;}
+      if(external)external.addEventListener('abort',cancel);
+      if(controller)opts.signal=controller.signal; else delete opts.signal;
+      timer=setTimeout(function(){
+        finish(new Error(timeoutCode)); if(controller)controller.abort();
+      },ms);
+      Promise.resolve().then(function(){return fetch(url,opts);})
+        .then(function(res){
+          if(done)return;
+          return res.text().then(function(text){
+            if(done)return;
+            var data=null;
+            try{data=text?JSON.parse(text):null;}catch(_){
+              if(res.ok){finish(new Error('invalid_response'));return;}
+            }
+            finish(null,{res:res,data:data});
+          });
+        }).catch(function(err){finish(err);});
+    });
+  }
 
   /* ---- 留言墙：Supabase REST 只读 ----
      只选五个展示列；author_uid 等内部列不读取；可见性由服务端 RLS(visible-only) 控制，前端不传 is_visible 过滤。 */
@@ -2739,17 +2777,13 @@ d.addEventListener('close',function(){if(previous)previous.focus()});
     if(loading) return;
     loading=true; setState('loading');
     var url=SUPABASE_URL+'/rest/v1/'+TABLE+'?select='+SELECT+'&order=created_at.desc,id.desc&limit='+LIMIT;
-    fetch(url,{headers:{apikey:SUPABASE_ANON,Accept:'application/json'},cache:'no-store'})
-      .then(function(res){
-        if(res.status===404){ loading=false; setState('pending'); return null; }
-        if(!res.ok){ loading=false; setState('error'); return null; }
-        return res.json().then(function(rows){
-          loading=false;
-          if(!Array.isArray(rows)){ setState('error'); return; }
-          loaded=true; renderRows(rows);
-        });
-      })
-      .catch(function(){ loading=false; setState('error'); });
+    requestJson(url,{headers:{apikey:SUPABASE_ANON,Accept:'application/json'},cache:'no-store'},10000,'wall_timeout')
+      .then(function(r){
+        loading=false;
+        if(r.res.status===404){setState('pending');return;}
+        if(!r.res.ok||!Array.isArray(r.data)){setState('error');return;}
+        loaded=true; renderRows(r.data);
+      }).catch(function(){loading=false;setState('error');});
   }
   if(refreshBtn){ refreshBtn.addEventListener('click',function(){ loaded=false; fetchWall(); }); }
   function maybeLoad(){ if(location.hash==='#music' && !loaded && !loading) fetchWall(); }
@@ -2784,133 +2818,147 @@ d.addEventListener('close',function(){if(previous)previous.focus()});
     formError.hidden=!msg;
   }
 
-  /* 匿名会话：内存保存，不持久化；不循环注册；无 token 不提交。 */
+  /* 匿名会话仅内存保存，12秒连接/正文总截止，不自动反复注册。 */
   var session=null, sessionPromise=null;
   function ensureSession(){
-    if(session && session.access_token) return Promise.resolve(session);
-    if(sessionPromise) return sessionPromise;
-    sessionPromise=fetch(SUPABASE_URL+'/auth/v1/signup',{
-      method:'POST',
-      headers:{apikey:SUPABASE_ANON,'Content-Type':'application/json'},
+    if(session&&session.access_token&&session.expires_at>Date.now()+30000)return Promise.resolve(session);
+    if(sessionPromise)return sessionPromise;
+    sessionPromise=requestJson(SUPABASE_URL+'/auth/v1/signup',{
+      method:'POST',headers:{apikey:SUPABASE_ANON,'Content-Type':'application/json'},
       body:JSON.stringify({data:{}})
-    }).then(function(res){ return res.json().then(function(data){ return {res:res,data:data}; }); })
-      .then(function(r){
-        sessionPromise=null;
-        var d=r.data||{};
-        var s=d.session||d;
-        var token=s&&s.access_token;
-        if(r.res.ok && token){ session={access_token:token,refresh_token:(s.refresh_token||'')}; return session; }
-        var e=new Error('anonymous_session_failed'); e.status=r.res.status; throw e;
-      })
-      .catch(function(e){ sessionPromise=null; throw e; });
+    },12000,'session_timeout').then(function(r){
+      var d=r.data||{}, s=d.session||d;
+      if(r.res.ok&&typeof s.access_token==='string'&&s.access_token){
+        session={access_token:s.access_token,expires_at:s.expires_at?Number(s.expires_at)*1000:Date.now()+Number(s.expires_in||3600)*1000};
+        return session;
+      }
+      var err=new Error('anonymous_session_failed');err.status=r.res.status;throw err;
+    });
+    sessionPromise=sessionPromise.then(function(s){sessionPromise=null;return s;},function(err){sessionPromise=null;throw err;});
     return sessionPromise;
   }
 
-  /* Turnstile：仅在门控开启后按需加载；token 单次有效，失败后 reset 不复用。 */
-  var turnstileWidget=null, turnstilePromise=null;
+  /* 同一表单只创建一个widget；通过的token用于下一次POST一次，不二次render等回调。 */
+  var turnstileWidget=null, turnstilePromise=null, captchaRenderPromise=null;
+  var busy=false, activeSubmit=null;
   function loadTurnstile(){
-    if(window.turnstile) return Promise.resolve();
-    if(turnstilePromise) return turnstilePromise;
-    turnstilePromise=new Promise(function(resolve,reject){
-      var s=document.createElement('script');
-      s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-      s.async=true;
-      s.onload=function(){ resolve(); };
-      s.onerror=function(){ reject(new Error('turnstile_load_failed')); };
+    if(window.turnstile&&typeof window.turnstile.render==='function')return Promise.resolve();
+    if(turnstilePromise)return turnstilePromise;
+    var pending=new Promise(function(resolve,reject){
+      var s=document.createElement('script'),timer=null,done=false;
+      function finish(err){
+        if(done)return;done=true;clearTimeout(timer);s.onload=s.onerror=null;
+        if(err){if(s.parentNode)s.parentNode.removeChild(s);reject(err);}else resolve();
+      }
+      timer=setTimeout(function(){finish(new Error('turnstile_load_failed'));},10000);
+      s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;
+      s.onload=function(){finish(window.turnstile?null:new Error('turnstile_load_failed'));};
+      s.onerror=function(){finish(new Error('turnstile_load_failed'));};
       document.head.appendChild(s);
     });
+    turnstilePromise=pending.then(function(){return true;},function(err){turnstilePromise=null;throw err;});
     return turnstilePromise;
   }
   function renderCaptcha(){
-    if(!captchaBox) return Promise.resolve(null);
-    return loadTurnstile().then(function(){
-      if(!window.turnstile || !captchaBox) return null;
+    if(!captchaBox)return Promise.reject(new Error('turnstile_load_failed'));
+    if(turnstileWidget!=null)return Promise.resolve(turnstileWidget);
+    if(captchaRenderPromise)return captchaRenderPromise;
+    captchaRenderPromise=loadTurnstile().then(function(){
+      if(turnstileWidget!=null)return turnstileWidget;
       captchaBox.hidden=false;
-      return new Promise(function(resolve){
-        turnstileWidget=window.turnstile.render(captchaBox,{
-          sitekey:TURNSTILE_SITEKEY, action:TURNSTILE_ACTION,
-          callback:function(){ resolve(); },
-          'error-callback':function(){ resolve(null); }
-        });
+      turnstileWidget=window.turnstile.render(captchaBox,{
+        sitekey:TURNSTILE_SITEKEY,action:TURNSTILE_ACTION,
+        callback:function(){if(!busy)showError('');},
+        'error-callback':function(){if(!busy)showError('人机校验暂时失败，请关闭并重新打开表单再试。');},
+        'expired-callback':function(){if(!busy)showError('人机校验已过期，请重新完成校验。');},
+        'timeout-callback':function(){if(!busy)showError('人机校验超时，请重新完成校验。');}
       });
+      return turnstileWidget;
     });
+    captchaRenderPromise=captchaRenderPromise.then(function(id){captchaRenderPromise=null;return id;},function(err){captchaRenderPromise=null;throw err;});
+    return captchaRenderPromise;
   }
-  function captchaToken(){ return window.turnstile && turnstileWidget!=null ? (window.turnstile.getResponse(turnstileWidget)||'') : ''; }
-  function resetCaptcha(){ if(window.turnstile && turnstileWidget!=null){ try{ window.turnstile.reset(turnstileWidget); }catch(_){} } }
+  function captchaToken(){
+    try{return window.turnstile&&turnstileWidget!=null?(window.turnstile.getResponse(turnstileWidget)||''):'';}catch(_){return '';}
+  }
+  function resetCaptcha(){
+    if(window.turnstile&&turnstileWidget!=null){try{window.turnstile.reset(turnstileWidget);}catch(_){}}
+  }
+  function prepareCaptcha(){
+    if(!backendReady())return;
+    renderCaptcha().catch(function(){showError('人机校验加载失败，请关闭并重新打开表单再试。');});
+  }
+  function cancelPending(){if(activeSubmit)activeSubmit.abort();}
+  dialog.addEventListener('close',cancelPending);
+  dialog.addEventListener('cancel',cancelPending);
 
-  function setSubmitting(on){
-    var ready=backendReady();
-    if(submitBtn){ submitBtn.disabled=on||!ready; submitBtn.textContent=on?'提交中…':(ready?'提交':'提交（待提交通道接入）'); }
-    if(artistInput) artistInput.disabled=on;
-    if(songInput) songInput.disabled=on;
-    if(nickInput) nickInput.disabled=on;
+  function setSubmitting(on,label){
+    var ready=backendReady();busy=on;
+    if(submitBtn){submitBtn.disabled=on||!ready;submitBtn.textContent=on?(label||'提交中…'):(ready?'提交':'提交（待提交通道接入）');}
+    if(form)form.setAttribute('aria-busy',on?'true':'false');
+    if(artistInput)artistInput.disabled=on;
+    if(songInput)songInput.disabled=on;
+    if(nickInput)nickInput.disabled=on;
   }
   setSubmitting(false);
 
   async function handleSubmit(e){
-    e.preventDefault();
-    showError('');
-    /* 门控：函数未部署 / 未验证 CORS 前拦截，不建会话、不加载验证码、不发 POST，输入保留。 */
+    e.preventDefault();if(busy)return;showError('');
     if(!backendReady()){
-      showError(STATION==='mobile'?'当前移动入口暂未开放提交，可前往主站分享。':'提交通道暂未开放。');
-      return;
+      showError(STATION==='mobile'?'当前移动入口暂未开放提交，可前往主站分享。':'提交通道暂未开放。');return;
     }
-
     var artist=cleanField(artistInput?artistInput.value:'',50);
     var song=cleanField(songInput?songInput.value:'',100);
     var nickRaw=nickInput?nickInput.value:'';
     var nick=cleanField(nickRaw,20);
     if(!artist.ok||!song.ok||(nickRaw.trim()&&!nick.ok)){
-      showError('请检查：歌手 1–50 字、最近一首歌 1–100 字、昵称 1–20 字。');
-      resetCaptcha(); return;
+      showError('请检查：歌手 1–50 字、最近一首歌 1–100 字、昵称 1–20 字。');return;
     }
-
-    setSubmitting(true);
+    if(!captchaToken()){
+      prepareCaptcha();showError('请先完成人机校验，再点击提交。');return;
+    }
+    activeSubmit=typeof AbortController==='function'?new AbortController():null;
+    var controller=activeSubmit, posted=false;
+    setSubmitting(true,'正在连接留言服务…');
     try{
       var sess=await ensureSession();
-      await renderCaptcha();
-      var token=captchaToken();
-      if(!token) throw new Error('captcha_missing');
-
-      var controller=new AbortController();
-      var timer=setTimeout(function(){ controller.abort(); },15000);
-      var res=await fetch(SUPABASE_URL+SUBMIT_PATH,{
-        method:'POST',
-        headers:{apikey:SUPABASE_ANON,Authorization:'Bearer '+sess.access_token,'Content-Type':'application/json'},
+      if(controller&&controller.signal.aborted){var cancelled=new Error('request_cancelled');cancelled.name='AbortError';throw cancelled;}
+      var token=captchaToken();if(!token)throw new Error('captcha_missing');
+      setSubmitting(true,'正在保存留言…');posted=true;
+      var r=await requestJson(SUPABASE_URL+SUBMIT_PATH,{
+        method:'POST',headers:{apikey:SUPABASE_ANON,Authorization:'Bearer '+sess.access_token,'Content-Type':'application/json'},
         body:JSON.stringify({like_artist:artist.value,now_song:song.value,nickname:nick.value,captcha_token:token}),
-        signal:controller.signal
-      });
-      clearTimeout(timer);
-      var data=null; try{ data=await res.json(); }catch(_){}
-
-      if(res.status===201 && data && data.ok && completeItem(data.item)){
-        form.reset(); resetCaptcha(); showError(''); fetchWall(true); return;
+        signal:controller?controller.signal:undefined
+      },18000,'submit_timeout');
+      var res=r.res,data=r.data,code=data&&data.error&&data.error.code;
+      if(res.status===201&&data&&data.ok&&completeItem(data.item)){
+        form.reset();resetCaptcha();showError('');loaded=false;close();fetchWall(true);return;
       }
-      resetCaptcha(); // 单次挑战 token 不复用
       if(res.status===429){
-        var code=data&&data.error&&data.error.code;
         var ra=data&&data.error&&data.error.retry_after_seconds;
         showError(code==='rate_limited_daily'?'今日留言已达上限，请明天再试。':(ra?('留言太频繁，请 '+ra+' 秒后再试。'):'留言太频繁，稍后再试。'));
-      }else if(res.status===401){ session=null; showError('登录态失效，请重新打开表单再试。'); }
-      else if(data&&data.error&&data.error.code==='validation'){ showError('内容未通过校验，请检查后重试。'); }
-      else if(data&&data.error&&data.error.code==='captcha_failed'){ showError('人机校验未通过，请刷新后重试。'); }
-      else{ showError('提交失败，请稍后再试。'); }
+      }else if(res.status===401){session=null;showError('留言服务未通过身份校验（401），内容已保留，请稍后重试。');}
+      else if(code==='validation'){showError('内容未通过校验，请检查后重试。');}
+      else if(code==='captcha_failed'){showError('人机校验未通过，请重新完成校验后再试。');}
+      else{showError('留言服务暂时无法保存（'+res.status+'），内容已保留。');}
     }catch(err){
-      resetCaptcha();
-      var msg='网络异常，请稍后再试。';
-      if(err && err.name==='AbortError') msg='请求超时，请稍后再试。';
-      else if(err && err.message==='anonymous_session_failed') msg='匿名会话创建失败，请稍后再试。';
-      else if(err && err.message==='captcha_missing') msg='请先完成人机校验后再提交。';
-      else if(err && err.message==='turnstile_load_failed') msg='人机校验加载失败，请稍后再试。';
+      var msg='网络异常，内容已保留，请稍后再试。';
+      if(err&&err.name==='AbortError')msg=posted?'请求已停止；请先刷新留言墙确认是否保存，再重试。':'请求已取消，内容已保留。';
+      else if(err&&err.message==='session_timeout')msg='连接留言服务超时，内容已保留，请稍后重试。';
+      else if(err&&err.message==='submit_timeout')msg='保存响应超时，内容已保留；请先刷新留言墙确认是否保存，再重试。';
+      else if(err&&err.message==='anonymous_session_failed')msg='访客会话暂时无法创建，内容已保留，请稍后重试。';
+      else if(err&&err.message==='captcha_missing')msg='人机校验已过期，请重新完成校验再提交。';
+      else if(err&&err.message==='invalid_response')msg='留言服务返回异常，请先刷新留言墙确认是否保存。';
       showError(msg);
     }finally{
-      setSubmitting(false);
+      if(posted)resetCaptcha();
+      activeSubmit=null;setSubmitting(false);
     }
   }
   form.addEventListener('submit',handleSubmit);
 
   /* 对话框打开且门控开启时再渲染验证码；门控关闭不加载外部脚本。 */
-  dialog.addEventListener('open',function(){ if(backendReady()){ renderCaptcha(); } });
+  dialog.addEventListener('open',prepareCaptcha);
 })();
 </script>
 
