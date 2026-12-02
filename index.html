@@ -1035,12 +1035,6 @@ body.music-active main > *:not(#view-music):not(#music-photo-dialog):not(#music-
 @media(hover:hover) and (pointer:fine){#view-music .music-fan .music-photo:hover{z-index:16;transform:translate(-50%,-12px) rotate(0deg)}}
 @media(max-width:719px){
  #view-music .music-inner{padding:38px 22px 44px}
- #view-music .music-scene,#view-music .music-scene-festival{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:28px 0 34px}
- #view-music .music-text{max-width:100%}
- #view-music .music-copy-festival{padding:0}
- #view-music .music-pick{grid-template-columns:1fr;gap:24px;margin:0 0 30px}
- #view-music .music-pick-art{min-height:0}
- #view-music .music-fan-index,#view-music .music-scene-festival .music-fan-index{justify-content:flex-start}
  #view-music .music-sub{font-size:22px}
  #view-music .music-text p,#view-music .music-daily p{font-size:15px;line-height:1.9}
  #view-music .music-fan{height:268px;max-width:420px}
@@ -1057,6 +1051,26 @@ body.music-active main > *:not(#view-music):not(#music-photo-dialog):not(#music-
  #view-music .music-fan-index{gap:3px 14px;margin-top:0}
  #view-music .music-daily{margin:14px 0 34px;padding:24px 0}
  #view-music .music-daily-copy{grid-template-columns:1fr;gap:14px}
+}
+@media(min-width:560px){
+ #view-music .music-pick{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:26px;align-items:start;margin:0 0 36px}
+ #view-music .music-pick .music-sub{margin:0 0 12px}
+ #view-music .music-pick-art{min-height:0;align-self:stretch}
+ #view-music .music-scene{display:grid;grid-template-columns:minmax(186px,.72fr) minmax(0,1.28fr);gap:18px;align-items:center;margin:24px 0 30px}
+ #view-music .music-scene-festival{grid-template-columns:minmax(0,1.28fr) minmax(186px,.72fr)}
+ #view-music .music-text{max-width:300px}
+ #view-music .music-scene-festival .music-fan-album{grid-column:1;grid-row:1}
+ #view-music .music-copy-festival{grid-column:2;grid-row:1;padding-bottom:0}
+ #view-music .music-fan{height:320px}
+ #view-music .music-fan-index,#view-music .music-scene-festival .music-fan-index{justify-content:flex-start}
+}
+@media(max-width:559px){
+ #view-music .music-pick{grid-template-columns:1fr;gap:24px;margin:0 0 30px}
+ #view-music .music-pick-art{min-height:0;align-self:auto}
+ #view-music .music-scene,#view-music .music-scene-festival{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:28px 0 34px}
+ #view-music .music-text{max-width:100%}
+ #view-music .music-copy-festival{padding:0}
+ #view-music .music-fan-index,#view-music .music-scene-festival .music-fan-index{justify-content:flex-start}
 }
 @media(max-width:370px){#view-music .music-fan{height:230px}}
 @media(prefers-reduced-motion:reduce){#view-music .music-fan .music-photo{transition:none}}
