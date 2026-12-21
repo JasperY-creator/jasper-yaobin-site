@@ -933,7 +933,7 @@ body.music-active #view-music{display:block;min-height:100svh;background:var(--b
 body.music-active .topnav,
 body.music-active header.hero,
 body.music-active footer,
-body.music-active main > *:not(#view-music):not(#music-photo-dialog):not(#music-share-dialog){display:none !important}
+body.music-active main > *:not(#view-music):not(#music-photo-dialog){display:none !important}
 .music-inner{max-width:1080px;margin:0 auto;padding:72px 24px 64px}
 .music-back{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;letter-spacing:.08em;color:var(--accent);text-decoration:none;margin:0 0 34px}
 .music-back svg{width:15px;height:15px}
@@ -1020,30 +1020,6 @@ body.music-active main > *:not(#view-music):not(#music-photo-dialog):not(#music-
 #view-music .music-scene{margin:22px 0 28px}
 #view-music .music-fan-index{margin-top:14px;justify-content:flex-start}
 #view-music .music-scene-festival .music-fan-index{justify-content:flex-end}
-/* Share form contract: real backend pending; wall reserved empty, no mock entries. */
-.music-share-dialog{border:0;background:var(--bg);color:var(--ink);padding:24px;width:min(460px,92vw);max-height:88vh}
-.music-share-dialog::backdrop{background:rgba(25,26,28,.7)}
-.music-share-form{display:grid;gap:16px;margin-top:18px}
-.music-share-field{display:grid;gap:6px}
-.music-share-field label{font-size:13.5px;color:var(--ink)}
-.music-share-field label .opt{color:var(--ink-soft);font-size:12px}
-.music-share-field input{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:10px 12px;border-radius:2px;width:100%}
-.music-share-note{font-size:12.5px;color:var(--ink-soft);line-height:1.7}
-.music-share-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:6px}
-.music-share-submit[disabled]{opacity:.55;cursor:not-allowed}
-.music-share-captcha{display:flex;justify-content:center;padding:4px 0;min-height:0}
-.music-share-form-error{font-size:13px;color:var(--accent,#AE3B2C);line-height:1.6;margin:2px 0 0}
-.music-share-wall{margin-top:30px}
-.music-share-wall-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.music-share-wall-head .music-sub{font-size:18px;margin:0}
-.music-share-refresh{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;padding:6px 12px;border-radius:2px;cursor:pointer;min-height:38px}
-.music-share-refresh[disabled]{opacity:.55;cursor:not-allowed}
-.music-share-wall-status{font-size:13.5px;color:var(--ink-soft);line-height:1.7;margin:12px 0 0}
-.music-share-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
-.music-share-item{border:1px solid var(--line);background:var(--card);border-radius:2px;padding:14px 16px}
-.music-share-item-top{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--ink-soft)}
-.music-share-item-name{font-weight:600;color:var(--ink)}
-.music-share-item-copy{margin-top:6px;font-size:15px;line-height:1.7;color:var(--ink)}
 @media(hover:hover) and (pointer:fine){#view-music .music-fan .music-photo:hover{z-index:16;transform:translate(-50%,-12px) rotate(0deg)}}
 @media(max-width:719px){
  #view-music .music-inner{padding:38px 22px 44px}
@@ -1093,7 +1069,7 @@ body.travel-active #view-travel{display:block;min-height:100svh;background:var(-
 body.travel-active .topnav,
 body.travel-active header.hero,
 body.travel-active footer,
-body.travel-active main > *:not(#view-travel):not(#music-photo-dialog):not(#music-share-dialog){display:none !important}
+body.travel-active main > *:not(#view-travel):not(#music-photo-dialog){display:none !important}
 .travel-inner{max-width:1080px;margin:0 auto;padding:72px 24px 64px}
 .travel-back{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;letter-spacing:.08em;color:var(--accent);text-decoration:none;margin:0 0 34px}
 .travel-back svg{width:15px;height:15px}
@@ -1572,18 +1548,6 @@ body.travel-active main > *:not(#view-travel):not(#music-photo-dialog):not(#musi
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
         关注我的QQ音乐
       </a>
-<button type="button" class="music-qq" data-share-open aria-haspopup="dialog" aria-controls="music-share-dialog">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
-        留下一首歌
-      </button>
-</div>
-<div class="music-share-wall" id="music-share-wall" aria-live="polite">
-  <div class="music-share-wall-head">
-    <h3 class="music-sub">大家留下的歌</h3>
-    <button type="button" class="music-share-refresh" data-wall-refresh disabled>刷新</button>
-  </div>
-  <p class="music-share-wall-status" data-wall-status>正在加载留言…</p>
-  <ul class="music-share-list" data-wall-list hidden></ul>
 </div>
 <a class="music-back music-back--bottom" data-music-back="" href="#interests">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><line x1="19" x2="5" y1="12" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
@@ -1622,33 +1586,6 @@ body.travel-active main > *:not(#view-travel):not(#music-photo-dialog):not(#musi
   <button class="music-photo-close" type="button">关闭</button>
   <img alt="放大查看原图" src="">
   <p class="music-photo-caption"></p>
-</dialog>
-<dialog class="music-share-dialog" id="music-share-dialog" aria-labelledby="music-share-title">
-  <button class="music-photo-close" type="button" data-share-close>关闭</button>
-  <h3 class="music-sub" id="music-share-title">分享我的音乐</h3>
-  <p class="music-share-note">留下你最近在听的歌。歌手和最近一首歌必填，昵称可选；留空昵称会显示为“匿名”。</p>
-  <form class="music-share-form" id="music-share-form" novalidate>
-    <div class="music-share-field">
-      <label for="share-like-artist">歌手 <span aria-hidden="true">*</span></label>
-      <input id="share-like-artist" name="like_artist" type="text" maxlength="50" required autocomplete="off" placeholder="歌手名">
-    </div>
-    <div class="music-share-field">
-      <label for="share-now-song">最近一首歌 <span aria-hidden="true">*</span></label>
-      <input id="share-now-song" name="now_song" type="text" maxlength="100" required autocomplete="off" placeholder="歌名">
-    </div>
-    <div class="music-share-field">
-      <label for="share-nickname">昵称 <span class="opt">（可选，最多20字）</span></label>
-      <input id="share-nickname" name="nickname" type="text" maxlength="20" autocomplete="off" placeholder="不填则显示匿名">
-    </div>
-    <div class="music-share-captcha" data-captcha hidden></div>
-    <p class="music-share-form-error" data-form-error role="alert" hidden></p>
-    <div class="music-share-actions">
-      <button type="button" class="music-qq" data-share-close>取消</button>
-      <button type="submit" class="music-qq music-share-submit" disabled data-pending-submit>提交（待提交通道接入）</button>
-    </div>
-  </form>
-  <!-- submit-adapter: 提交走 service-role-only 的后端 RPC/Edge Function；Edge 服务端校验登录用户 JWT 的 uid，作者标识由服务端写入，前端不在 body 传 uid。原生 REST：匿名会话 POST /auth/v1/signup（apikey 头，无 email/phone），提交 POST /functions/v1/music-submit（Authorization: Bearer 会话 access_token + apikey 头）；Turnstile action music-wall，token 单次有效。github 门控已开（函数部署、preflight 204 与 401 已实测），真人 POST 201 待用户首次真实留言；mobile 门控关闭。GET 只读列表走 Supabase REST（apikey 头；publishable key 非 JWT，不发 Bearer），只选五个展示列，可见性由服务端 RLS 控制。 -->
-  <p class="music-share-note" data-pending="backend">留言墙为公开只读；提交需完成人机校验，内容经服务端校验后展示，不会保存到本地。</p>
 </dialog>
 
 <dialog class="hobby-dialog" id="hobby-dialog" aria-labelledby="hobby-dialog-title">
@@ -2774,309 +2711,6 @@ d.addEventListener('close',function(){if(previous)previous.focus()});
    link.addEventListener('blur',function(){figure.style.zIndex='';});
   });
  });
-})();
-</script>
-<script id="music-share-behavior">
-(function(){
-  /* ---- 对话框 ---- */
-  var dialog=document.getElementById('music-share-dialog');
-  if(!dialog)return;
-  var openBtns=document.querySelectorAll('[data-share-open]');
-  var closeBtns=dialog.querySelectorAll('[data-share-close]');
-  function open(){ if(typeof dialog.showModal==='function')dialog.showModal(); else dialog.setAttribute('open',''); prepareCaptcha(); }
-  function close(){ cancelPending(); if(typeof dialog.close==='function')dialog.close(); else dialog.removeAttribute('open',''); }
-  Array.prototype.forEach.call(openBtns,function(b){b.addEventListener('click',open);});
-  Array.prototype.forEach.call(closeBtns,function(b){b.addEventListener('click',close);});
-  dialog.addEventListener('click',function(e){ if(e.target!==dialog)return; var r=dialog.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close(); });
-
-  /* ---- 后端配置（分站门控） ----
-     路线：单文件原生 REST fetch，不引入 Supabase SDK。
-     - 匿名会话：POST {URL}/auth/v1/signup（无 email/phone，无 Auth 托管 captcha），仅 apikey 头；兼容扁平与 session 两种结构的 access_token。
-     - 提交：POST {URL}/functions/v1/music-submit，Authorization: Bearer <access_token> + apikey 头；body 不传 uid。
-     - Turnstile：公开 sitekey，action music-wall，token 逐 POST 一次挑战、不复用；signup 不与提交 captcha 混用 token。
-     github：函数已部署，preflight 204 与无 session 401 已实测；真人 POST 201 留待用户首次真实留言。mobile：origin 未证实，保持关闭。
-     publishable key 不是 JWT，不放进 Bearer；不接触 secret；会话仅内存保存，不写 localStorage。 */
-  var SUPABASE_URL='https://xjrcdavzrvchhvvhxmfz.supabase.co';
-  var SUPABASE_ANON='sb_publishable_DkyRnFWQvmamddqmkdPxLQ_30IPn6x-';
-  var TABLE='jasper_music_messages';
-  var SELECT='id,created_at,like_artist,now_song,nickname';
-  var LIMIT=20;
-  var SUBMIT_PATH='/functions/v1/music-submit';
-  var TURNSTILE_SITEKEY='0x4AAAAAAGYop4qaglx6fN7i';
-  var TURNSTILE_ACTION='music-wall';
-  var STATION='github'; // main/mirror=github origin；mobile staged 用 'mobile'
-  var BACKEND_READY={ github:true, mobile:false };
-  function backendReady(){ return BACKEND_READY[STATION]===true; }
-
-  /* 截止时间覆盖连接与响应正文；即使浏览器中止失效也会解除等待。 */
-  function requestJson(url,options,ms,timeoutCode){
-    return new Promise(function(resolve,reject){
-      var done=false, timer=null;
-      var controller=typeof AbortController==='function'?new AbortController():null;
-      var external=options&&options.signal;
-      var opts=Object.assign({},options||{});
-      function finish(err,result){
-        if(done)return;
-        done=true; clearTimeout(timer);
-        if(external)external.removeEventListener('abort',cancel);
-        if(err)reject(err); else resolve(result);
-      }
-      function cancel(){
-        var err=new Error('request_cancelled'); err.name='AbortError';
-        finish(err); if(controller)controller.abort();
-      }
-      if(external&&external.aborted){cancel();return;}
-      if(external)external.addEventListener('abort',cancel);
-      if(controller)opts.signal=controller.signal; else delete opts.signal;
-      timer=setTimeout(function(){
-        finish(new Error(timeoutCode)); if(controller)controller.abort();
-      },ms);
-      Promise.resolve().then(function(){return fetch(url,opts);})
-        .then(function(res){
-          if(done)return;
-          return res.text().then(function(text){
-            if(done)return;
-            var data=null;
-            try{data=text?JSON.parse(text):null;}catch(_){
-              if(res.ok){finish(new Error('invalid_response'));return;}
-            }
-            finish(null,{res:res,data:data});
-          });
-        }).catch(function(err){finish(err);});
-    });
-  }
-
-  /* ---- 留言墙：Supabase REST 只读 ----
-     只选五个展示列；author_uid 等内部列不读取；可见性由服务端 RLS(visible-only) 控制，前端不传 is_visible 过滤。 */
-  var wall=document.getElementById('music-share-wall');
-  var statusEl=wall?wall.querySelector('[data-wall-status]'):null;
-  var listEl=wall?wall.querySelector('[data-wall-list]'):null;
-  var refreshBtn=wall?wall.querySelector('[data-wall-refresh]'):null;
-  var loaded=false, loading=false;
-
-  function clean(v){ return typeof v==='string' ? v.trim() : (v==null ? '' : String(v).trim()); }
-  function fmtDate(iso){
-    if(!iso) return '';
-    var d=new Date(iso);
-    if(isNaN(d.getTime())) return '';
-    return d.toLocaleDateString('zh-CN',{year:'numeric',month:'short',day:'numeric'});
-  }
-  function setState(state){
-    if(!statusEl) return;
-    var texts={loading:'正在加载留言…',pending:'留言墙还在初始化，稍后再来看看。',error:'暂时连不上留言墙，稍后刷新试试。',empty:'还没有留言，来留下第一首歌吧。',ready:''};
-    statusEl.textContent=texts[state]||'';
-    if(listEl){ listEl.hidden=state!=='ready'; }
-    if(refreshBtn){ refreshBtn.disabled=(state==='loading'); }
-  }
-  function renderRows(rows){
-    if(!listEl) return;
-    listEl.textContent='';
-    var valid=[];
-    rows.forEach(function(row){
-      var artist=clean(row.like_artist), song=clean(row.now_song);
-      if(!artist||!song) return;
-      valid.push({artist:artist,song:song,nick:clean(row.nickname)||'匿名',date:fmtDate(row.created_at)});
-    });
-    if(valid.length===0){ setState('empty'); return; }
-    valid.forEach(function(item){
-      var li=document.createElement('li'); li.className='music-share-item';
-      var top=document.createElement('div'); top.className='music-share-item-top';
-      var name=document.createElement('span'); name.className='music-share-item-name'; name.textContent=item.nick;
-      var date=document.createElement('span'); date.textContent=item.date;
-      top.appendChild(name); top.appendChild(date);
-      var copy=document.createElement('div'); copy.className='music-share-item-copy';
-      copy.textContent=item.artist+' · '+item.song;
-      li.appendChild(top); li.appendChild(copy);
-      listEl.appendChild(li);
-    });
-    setState('ready');
-  }
-  function fetchWall(force){
-    if(loading) return;
-    loading=true; setState('loading');
-    var url=SUPABASE_URL+'/rest/v1/'+TABLE+'?select='+SELECT+'&order=created_at.desc,id.desc&limit='+LIMIT;
-    requestJson(url,{headers:{apikey:SUPABASE_ANON,Accept:'application/json'},cache:'no-store'},10000,'wall_timeout')
-      .then(function(r){
-        loading=false;
-        if(r.res.status===404){setState('pending');return;}
-        if(!r.res.ok||!Array.isArray(r.data)){setState('error');return;}
-        loaded=true; renderRows(r.data);
-      }).catch(function(){loading=false;setState('error');});
-  }
-  if(refreshBtn){ refreshBtn.addEventListener('click',function(){ loaded=false; fetchWall(); }); }
-  function maybeLoad(){ if(location.hash==='#music' && !loaded && !loading) fetchWall(); }
-  window.addEventListener('load',maybeLoad);
-  window.addEventListener('hashchange',maybeLoad);
-
-  /* ---- 表单与提交接线（门控关闭时不发任何请求） ---- */
-  var form=document.getElementById('music-share-form');
-  if(!form) return;
-  var artistInput=form.querySelector('[name=like_artist]');
-  var songInput=form.querySelector('[name=now_song]');
-  var nickInput=form.querySelector('[name=nickname]');
-  var submitBtn=form.querySelector('[data-pending-submit]');
-  var captchaBox=dialog.querySelector('[data-captcha]');
-  var formError=dialog.querySelector('[data-form-error]');
-
-  function codePointLen(s){ return Array.from(s).length; }
-  function hasControl(s){ return Array.from(s).some(function(ch){ var c=ch.codePointAt(0)||0; return c<=0x1f||c===0x7f; }); }
-  function cleanField(v,max){
-    if(typeof v!=='string') return {value:'',ok:false};
-    var t=v.replace(/\s+/g,' ').trim();
-    if(codePointLen(t)<1||codePointLen(t)>max||hasControl(t)) return {value:'',ok:false};
-    return {value:t,ok:true};
-  }
-  function completeItem(it){
-    if(!it||typeof it!=='object') return false;
-    return !!(it.id && it.created_at && clean(it.like_artist) && clean(it.now_song));
-  }
-  function showError(msg){
-    if(!formError) return;
-    formError.textContent=msg||'';
-    formError.hidden=!msg;
-  }
-
-  /* 匿名会话仅内存保存，12秒连接/正文总截止，不自动反复注册。 */
-  var session=null, sessionPromise=null;
-  function ensureSession(){
-    if(session&&session.access_token&&session.expires_at>Date.now()+30000)return Promise.resolve(session);
-    if(sessionPromise)return sessionPromise;
-    sessionPromise=requestJson(SUPABASE_URL+'/auth/v1/signup',{
-      method:'POST',headers:{apikey:SUPABASE_ANON,'Content-Type':'application/json'},
-      body:JSON.stringify({data:{}})
-    },12000,'session_timeout').then(function(r){
-      var d=r.data||{}, s=d.session||d;
-      if(r.res.ok&&typeof s.access_token==='string'&&s.access_token){
-        session={access_token:s.access_token,expires_at:s.expires_at?Number(s.expires_at)*1000:Date.now()+Number(s.expires_in||3600)*1000};
-        return session;
-      }
-      var err=new Error('anonymous_session_failed');err.status=r.res.status;throw err;
-    });
-    sessionPromise=sessionPromise.then(function(s){sessionPromise=null;return s;},function(err){sessionPromise=null;throw err;});
-    return sessionPromise;
-  }
-
-  /* 同一表单只创建一个widget；通过的token用于下一次POST一次，不二次render等回调。 */
-  var turnstileWidget=null, turnstilePromise=null, captchaRenderPromise=null;
-  var busy=false, activeSubmit=null;
-  function loadTurnstile(){
-    if(window.turnstile&&typeof window.turnstile.render==='function')return Promise.resolve();
-    if(turnstilePromise)return turnstilePromise;
-    var pending=new Promise(function(resolve,reject){
-      var s=document.createElement('script'),timer=null,done=false;
-      function finish(err){
-        if(done)return;done=true;clearTimeout(timer);s.onload=s.onerror=null;
-        if(err){if(s.parentNode)s.parentNode.removeChild(s);reject(err);}else resolve();
-      }
-      timer=setTimeout(function(){finish(new Error('turnstile_load_failed'));},10000);
-      s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;
-      s.onload=function(){finish(window.turnstile?null:new Error('turnstile_load_failed'));};
-      s.onerror=function(){finish(new Error('turnstile_load_failed'));};
-      document.head.appendChild(s);
-    });
-    turnstilePromise=pending.then(function(){return true;},function(err){turnstilePromise=null;throw err;});
-    return turnstilePromise;
-  }
-  function renderCaptcha(){
-    if(!captchaBox)return Promise.reject(new Error('turnstile_load_failed'));
-    if(turnstileWidget!=null)return Promise.resolve(turnstileWidget);
-    if(captchaRenderPromise)return captchaRenderPromise;
-    captchaRenderPromise=loadTurnstile().then(function(){
-      if(turnstileWidget!=null)return turnstileWidget;
-      captchaBox.hidden=false;
-      turnstileWidget=window.turnstile.render(captchaBox,{
-        sitekey:TURNSTILE_SITEKEY,action:TURNSTILE_ACTION,
-        callback:function(){if(!busy)showError('');},
-        'error-callback':function(){if(!busy)showError('人机校验暂时失败，请关闭并重新打开表单再试。');},
-        'expired-callback':function(){if(!busy)showError('人机校验已过期，请重新完成校验。');},
-        'timeout-callback':function(){if(!busy)showError('人机校验超时，请重新完成校验。');}
-      });
-      return turnstileWidget;
-    });
-    captchaRenderPromise=captchaRenderPromise.then(function(id){captchaRenderPromise=null;return id;},function(err){captchaRenderPromise=null;throw err;});
-    return captchaRenderPromise;
-  }
-  function captchaToken(){
-    try{return window.turnstile&&turnstileWidget!=null?(window.turnstile.getResponse(turnstileWidget)||''):'';}catch(_){return '';}
-  }
-  function resetCaptcha(){
-    if(window.turnstile&&turnstileWidget!=null){try{window.turnstile.reset(turnstileWidget);}catch(_){}}
-  }
-  function prepareCaptcha(){
-    if(!backendReady())return;
-    renderCaptcha().catch(function(){showError('人机校验加载失败，请关闭并重新打开表单再试。');});
-  }
-  function cancelPending(){if(activeSubmit)activeSubmit.abort();}
-  dialog.addEventListener('close',cancelPending);
-  dialog.addEventListener('cancel',cancelPending);
-
-  function setSubmitting(on,label){
-    var ready=backendReady();busy=on;
-    if(submitBtn){submitBtn.disabled=on||!ready;submitBtn.textContent=on?(label||'提交中…'):(ready?'提交':'提交（待提交通道接入）');}
-    if(form)form.setAttribute('aria-busy',on?'true':'false');
-    if(artistInput)artistInput.disabled=on;
-    if(songInput)songInput.disabled=on;
-    if(nickInput)nickInput.disabled=on;
-  }
-  setSubmitting(false);
-
-  async function handleSubmit(e){
-    e.preventDefault();if(busy)return;showError('');
-    if(!backendReady()){
-      showError(STATION==='mobile'?'当前移动入口暂未开放提交，可前往主站分享。':'提交通道暂未开放。');return;
-    }
-    var artist=cleanField(artistInput?artistInput.value:'',50);
-    var song=cleanField(songInput?songInput.value:'',100);
-    var nickRaw=nickInput?nickInput.value:'';
-    var nick=cleanField(nickRaw,20);
-    if(!artist.ok||!song.ok||(nickRaw.trim()&&!nick.ok)){
-      showError('请检查：歌手 1–50 字、最近一首歌 1–100 字、昵称 1–20 字。');return;
-    }
-    if(!captchaToken()){
-      prepareCaptcha();showError('请先完成人机校验，再点击提交。');return;
-    }
-    activeSubmit=typeof AbortController==='function'?new AbortController():null;
-    var controller=activeSubmit, posted=false;
-    setSubmitting(true,'正在连接留言服务…');
-    try{
-      var sess=await ensureSession();
-      if(controller&&controller.signal.aborted){var cancelled=new Error('request_cancelled');cancelled.name='AbortError';throw cancelled;}
-      var token=captchaToken();if(!token)throw new Error('captcha_missing');
-      setSubmitting(true,'正在保存留言…');posted=true;
-      var r=await requestJson(SUPABASE_URL+SUBMIT_PATH,{
-        method:'POST',headers:{apikey:SUPABASE_ANON,Authorization:'Bearer '+sess.access_token,'Content-Type':'application/json'},
-        body:JSON.stringify({like_artist:artist.value,now_song:song.value,nickname:nick.value,captcha_token:token}),
-        signal:controller?controller.signal:undefined
-      },18000,'submit_timeout');
-      var res=r.res,data=r.data,code=data&&data.error&&data.error.code;
-      if(res.status===201&&data&&data.ok&&completeItem(data.item)){
-        form.reset();resetCaptcha();showError('');loaded=false;close();fetchWall(true);return;
-      }
-      if(res.status===429){
-        var ra=data&&data.error&&data.error.retry_after_seconds;
-        showError(code==='rate_limited_daily'?'今日留言已达上限，请明天再试。':(ra?('留言太频繁，请 '+ra+' 秒后再试。'):'留言太频繁，稍后再试。'));
-      }else if(res.status===401){session=null;showError('留言服务未通过身份校验（401），内容已保留，请稍后重试。');}
-      else if(code==='validation'){showError('内容未通过校验，请检查后重试。');}
-      else if(code==='captcha_failed'){showError('人机校验未通过，请重新完成校验后再试。');}
-      else{showError('留言服务暂时无法保存（'+res.status+'），内容已保留。');}
-    }catch(err){
-      var msg='网络异常，内容已保留，请稍后再试。';
-      if(err&&err.name==='AbortError')msg=posted?'请求已停止；请先刷新留言墙确认是否保存，再重试。':'请求已取消，内容已保留。';
-      else if(err&&err.message==='session_timeout')msg='连接留言服务超时，内容已保留，请稍后重试。';
-      else if(err&&err.message==='submit_timeout')msg='保存响应超时，内容已保留；请先刷新留言墙确认是否保存，再重试。';
-      else if(err&&err.message==='anonymous_session_failed')msg='访客会话暂时无法创建，内容已保留，请稍后重试。';
-      else if(err&&err.message==='captcha_missing')msg='人机校验已过期，请重新完成校验再提交。';
-      else if(err&&err.message==='invalid_response')msg='留言服务返回异常，请先刷新留言墙确认是否保存。';
-      showError(msg);
-    }finally{
-      if(posted)resetCaptcha();
-      activeSubmit=null;setSubmitting(false);
-    }
-  }
-  form.addEventListener('submit',handleSubmit);
-
-  /* 对话框打开且门控开启时再渲染验证码；门控关闭不加载外部脚本。 */
-  dialog.addEventListener('open',prepareCaptcha);
 })();
 </script>
 
